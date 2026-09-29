@@ -28,17 +28,25 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
       <body 
         className={ 'bg-[var(--background)] text-[var(--foreground)] min-h-full flex flex-col' }
       >
-        <header>
-          <div>
+        <header
+          className={ 'bg-[var(--surface)]/90 border-b border-[var(--border)] backdrop-blur' }
+        >
+          <div
+            className={ 'w-full h-16 max-w-6xl mx-auto px-4 flex justify-between items-center' }
+          >
             <Link
               href={ '/' }
+              className={ 'text-sm font-semibold tracking-wide' }
             >
               Event Planner
             </Link>
 
-            <nav>
+            <nav
+              className={ 'flex items-center gap-4'}
+            >
               <Link
                 href={ '/dashboard' }
+                className={ 'text-[var(--muted-foreground)] text-sm' }
               >
                 Dashboard
               </Link>
