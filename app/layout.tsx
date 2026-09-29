@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 
+import Link from 'next/link'
+
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],
@@ -24,9 +26,39 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
       className={ `${geistSans.variable} ${geistMono.variable} h-full antialiased` }
     >
       <body 
-        className={ 'min-h-full flex flex-col' }
+        className={ 'bg-[var(--background)] text-[var(--foreground)] min-h-full flex flex-col' }
       >
-        {children}
+        <header
+          className={ 'bg-[var(--surface)]/90 border-b border-[var(--border)] backdrop-blur' }
+        >
+          <div
+            className={ 'w-full h-16 max-w-7xl mx-auto px-4 flex justify-between items-center' }
+          >
+            <Link
+              href={ '/' }
+              className={ 'text-sm font-semibold tracking-wide' }
+            >
+              Event Planner
+            </Link>
+
+            <nav
+              className={ 'flex items-center gap-4'}
+            >
+              <Link
+                href={ '/dashboard' }
+                className={ 'text-[var(--muted-foreground)] text-sm' }
+              >
+                Dashboard
+              </Link>
+            </nav>
+          </div>
+        </header>
+
+        <main
+          className={ 'w-full max-w-7xl mx-auto px-4 py-8 flex flex-1 flex-col' }
+        >
+          {children}
+        </main>
       </body>
     </html>
   )
