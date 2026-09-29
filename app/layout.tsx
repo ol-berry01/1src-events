@@ -32,7 +32,7 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
           className={ 'bg-[var(--surface)]/90 border-b border-[var(--border)] backdrop-blur' }
         >
           <div
-            className={ 'w-full h-16 max-w-6xl mx-auto px-4 flex justify-between items-center' }
+            className={ 'w-full h-16 max-w-7xl mx-auto px-4 flex justify-between items-center' }
           >
             <Link
               href={ '/' }
@@ -53,7 +53,12 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
             </nav>
           </div>
         </header>
-        {children}
+
+        <main
+          className={ 'w-full max-w-7xl mx-auto px-4 py-8 flex flex-1 flex-col' }
+        >
+          {children}
+        </main>
       </body>
     </html>
   )
