@@ -26,14 +26,23 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
       className={ `${geistSans.variable} ${geistMono.variable} h-full antialiased` }
     >
       <body 
-        className={ 'min-h-full flex flex-col' }
+        className={ 'bg-[var(--background)] text-[var(--foreground)] min-h-full flex flex-col' }
       >
         <header>
           <div>
             <Link
               href={ '/' }
             >
-              Event Planner</Link>
+              Event Planner
+            </Link>
+
+            <nav>
+              <Link
+                href={ '/dashboard' }
+              >
+                Dashboard
+              </Link>
+            </nav>
           </div>
         </header>
         {children}
