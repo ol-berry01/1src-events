@@ -24,6 +24,9 @@ package-lock.json
 /build
 
 # misc
+.agents/skills
+.claude/skills
+.windsurf/skills
 .DS_Store
 *.pem
 
@@ -42,3 +45,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma
