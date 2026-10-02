@@ -61,6 +61,7 @@ model EventRsvp {
   createddAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
 
+  @@unique([eventId, emailNormalized])
   @@index([eventId, respondedAt(sort: Desc)], map: "idx_rsvps_event")
   @@map("event_rsvps")
 }
