@@ -1,8 +1,8 @@
-import React from 'react'
-
 const NewEventPage = async () => {
   return (
-    <div>NewEventPage</div>
+    <div
+      className={ 'm-full mx-auto max-w-2xl'}
+    >NewEventPage</div>
   )
 }
 

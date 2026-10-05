@@ -23,7 +23,7 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
           asChild
         >
           <Link
-            href={ '/event/new' }
+            href={ '/events/new' }
           >
             Create event
           </Link>
@@ -31,7 +31,7 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
       </div>
 
       {/* events list */}
-      
+
     </div>
   )
 }
