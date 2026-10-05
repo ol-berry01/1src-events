@@ -29,6 +29,9 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
           </Link>
         </Button>
       </div>
+
+      {/* events list */}
+      
     </div>
   )
 }
