@@ -1,6 +1,13 @@
-const DashboardPage = () => {
+import { getSession } from '@/lib/auth/server'
+import DashboardContent from '@/components/DashboardContent'
+
+const DashboardPage = async () => {
+  const session = await getSession()
+
   return (
-    <div>DashboardPage</div>
+    <DashboardContent 
+      userId={ session.data.user.id }
+    />
   )
 }
 
