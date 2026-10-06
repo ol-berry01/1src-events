@@ -1,8 +1,11 @@
 import Link from 'next/link'
+import { prisma } from '@/lib/prisma'
 
 import { Button } from './ui/button'
 
 const DashboardContent = async ( { userId } : { userId: string } ) => {
+  const rows = await prisma.event.findMany()
+
   return (
     <div
       className={ 'flex flex-1 flex-col gap-6' }
