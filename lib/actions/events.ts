@@ -1,6 +1,8 @@
 'use server'
 
+import { redirect } from 'next/navigation'
 import { getSession } from '../auth/server'
+import { prisma } from '../prisma'
 
 const parseCreateEvent = ( formData: FormData ) => {
   const title = String( formData.get( 'title' ) ??  '' ).trim()
@@ -15,7 +17,7 @@ const parseCreateEvent = ( formData: FormData ) => {
     title,
     description: description.length ? description.slice( 0, 2000 ) : null,
     location: location.length ? location.slice( 0, 200 ) : null,
-    eventData: eventDate.length ? eventDate : null
+    eventDate: eventDate.length ? eventDate : null
   }
 }
 
@@ -23,6 +25,18 @@ const createEventAction = async ( formData: FormData ) => {
   const session = await getSession()
   const userId = session?.data?.user?.id
   const input = parseCreateEvent( formData )
+
+  const created = await prisma.event.create( {
+    data: {
+      ownerUserId: userId,
+      title: input.title,
+      description: input.description,
+      location: input.location,
+      eventDate: input.eventDate ? new Date( input.eventDate ) : null
+    }
+  } )
+
+  redirect( `/events/${ created.id }` )
 }
 
 export default createEventAction
