@@ -107,10 +107,14 @@ const NewEventPage = () => {
               >
                 Create Event
               </Button>
-              
-              <Button>
+
+              <Button
+                type={ 'button' }
+                variant={ 'outline' }
+                asChild
+              >
                 <Link
-                  href={ '/' }
+                  href={ '/dashboard' }
                 >
                   Cancel
                 </Link>
