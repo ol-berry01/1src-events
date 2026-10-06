@@ -23,12 +23,15 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
           asChild
         >
           <Link
-            href={ '/event/new' }
+            href={ '/events/new' }
           >
             Create event
           </Link>
         </Button>
       </div>
+
+      {/* events list */}
+
     </div>
   )
 }
