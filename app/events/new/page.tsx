@@ -1,5 +1,7 @@
 'use client'
 
+import createEventAction from '@/lib/actions/events'
+
 import { useForm } from 'react-hook-form'
 import Link from 'next/link'
 
@@ -23,103 +25,109 @@ const NewEventPage = () => {
         <CardContent
           className={ 'flex flex-col gap-4'}
         >
-          <Form { ...form }>
-            {/* form - title */}
-            <FormField
-              control={ form.control }
-              name={ 'title' }
-              render={ ({ field }) => (
-                <FormItem>
-                  <FormLabel>Title</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={ 'Enter event title' }
-                      required
-                      { ...field }
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              ) }
-            />
-
-            {/* form - description */}
-            <FormField
-              control={ form.control }
-              name={ 'description' }
-              render={ ({ field }) => (
-                <FormItem>
-                  <FormLabel>Description</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder={ 'Optional details about the event' }
-                      { ...field }
-                    />
-                  </FormControl>
-                </FormItem>
-              ) }
-            />
-
-            {/* form - location */}
-            <FormField
-              control={ form.control }
-              name={ 'location' }
-              render={ ({ field }) => (
-                <FormItem>
-                  <FormLabel>Location</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={ 'Optional event location' }
-                      { ...field }
-                    />
-                  </FormControl>
-                </FormItem>
-              ) }
-            />
-
-            {/* form - date */}
-            <FormField
-              control={ form.control }
-              name={ 'date' }
-              render={ ({ field }) => (
-                <FormItem>
-                  <FormLabel>Date</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={ 'Optional event date' }
-                      type={ 'datetime-local' }
-                      { ...field }
-                    />
-                  </FormControl>
-                  <FormMessage 
-                  >
-                    Optional, date can be set later
-                  </FormMessage>
-                </FormItem>
-              ) }
-            />
-
-            <div
-              className={ 'flex justify-start gap-2' }
+          <Form 
+            { ...form }
             >
-              <Button
-                type={ 'submit' }
-              >
-                Create Event
-              </Button>
+            <form
+              action={ createEventAction }
+            >
+              {/* form - title */}
+              <FormField
+                control={ form.control }
+                name={ 'title' }
+                render={ ({ field }) => (
+                  <FormItem>
+                    <FormLabel>Title</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={ 'Enter event title' }
+                        required
+                        { ...field }
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                ) }
+              />
 
-              <Button
-                type={ 'button' }
-                variant={ 'outline' }
-                asChild
+              {/* form - description */}
+              <FormField
+                control={ form.control }
+                name={ 'description' }
+                render={ ({ field }) => (
+                  <FormItem>
+                    <FormLabel>Description</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder={ 'Optional details about the event' }
+                        { ...field }
+                      />
+                    </FormControl>
+                  </FormItem>
+                ) }
+              />
+
+              {/* form - location */}
+              <FormField
+                control={ form.control }
+                name={ 'location' }
+                render={ ({ field }) => (
+                  <FormItem>
+                    <FormLabel>Location</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={ 'Optional event location' }
+                        { ...field }
+                      />
+                    </FormControl>
+                  </FormItem>
+                ) }
+              />
+
+              {/* form - date */}
+              <FormField
+                control={ form.control }
+                name={ 'date' }
+                render={ ({ field }) => (
+                  <FormItem>
+                    <FormLabel>Date</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={ 'Optional event date' }
+                        type={ 'datetime-local' }
+                        { ...field }
+                      />
+                    </FormControl>
+                    <FormMessage 
+                    >
+                      Optional, date can be set later
+                    </FormMessage>
+                  </FormItem>
+                ) }
+              />
+
+              <div
+                className={ 'flex justify-start gap-2' }
               >
-                <Link
-                  href={ '/dashboard' }
+                <Button
+                  type={ 'submit' }
                 >
-                  Cancel
-                </Link>
-              </Button>
-            </div>
+                  Create Event
+                </Button>
+
+                <Button
+                  type={ 'button' }
+                  variant={ 'outline' }
+                  asChild
+                >
+                  <Link
+                    href={ '/dashboard' }
+                  >
+                    Cancel
+                  </Link>
+                </Button>
+              </div>
+            </form>
           </Form>
         </CardContent>
       </Card>
