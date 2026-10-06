@@ -4,7 +4,25 @@ import { prisma } from '@/lib/prisma'
 import { Button } from './ui/button'
 
 const DashboardContent = async ( { userId } : { userId: string } ) => {
-  const rows = await prisma.event.findMany()
+  const rows = await prisma.event.findMany( {
+    where: {
+      ownerUserId: userId,
+      orderBy: {
+        createdAt: 'desc'
+      },
+      select: {
+        id: true,
+        title: true,
+        eventDate: true,
+        location: true,
+        // rsvps: {
+        //   select: {
+        //     status: true
+        //   }
+        // }
+      }
+    }
+  } )
 
   return (
     <div
