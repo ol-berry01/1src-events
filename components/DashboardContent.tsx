@@ -2,25 +2,26 @@ import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 
 import { Button } from './ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 
 const DashboardContent = async ( { userId } : { userId: string } ) => {
   const rows = await prisma.event.findMany( {
     where: {
-      ownerUserId: userId,
-      orderBy: {
-        createdAt: 'desc'
-      },
-      select: {
-        id: true,
-        title: true,
-        eventDate: true,
-        location: true,
-        // rsvps: {
-        //   select: {
-        //     status: true
-        //   }
-        // }
-      }
+      ownerUserId: userId
+    },
+    orderBy: {
+      createdAt: 'desc'
+    },
+    select: {
+      id: true,
+      title: true,
+      eventDate: true,
+      location: true,
+      // rsvps: {
+      //   select: {
+      //     status: true
+      //   }
+      // }
     }
   } )
 
@@ -62,6 +63,17 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
       </div>
 
       {/* events list */}
+      { events.length === 0 ?
+        <Card>
+          <CardHeader>
+            <CardTitle>No events yet</CardTitle>
+          </CardHeader>
+
+          <CardContent>
+            <p className="text-[var(--muted-foreground)]] text-sm">Create your first event to start collecting RSVPs</p>
+          </CardContent>
+        </Card>
+       : '' }
 
     </div>
   )
