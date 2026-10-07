@@ -46,7 +46,8 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
       id: event.id,
       title: event.title,
       eventDate: event.eventDate ? event.eventDate.toISOString() : null,
-      location: event.location
+      location: event.location,
+      ...countByStatus( event.rsvps )
     }
 
   ) )
@@ -124,9 +125,21 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
                 <div
                   className={ 'text-xs flex flex-wrap gap-2' }
                 >
-                  <Badge variant={ 'secondary' } />
-                  <Badge variant={ 'secondary' } />
-                  <Badge variant={ 'secondary' } />
+                  <Badge 
+                    variant={ 'secondary' }
+                  >
+                    Going { event.goingCount }
+                  </Badge>
+                  <Badge 
+                    variant={ 'secondary' }
+                  >
+                    Maybe { event.maybeCount }
+                  </Badge>
+                  <Badge 
+                    variant={ 'secondary' }
+                  >
+                    Not going { event.notGoingCount }
+                  </Badge>
                 </div>
 
                 <p>
