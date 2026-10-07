@@ -18,11 +18,11 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
       title: true,
       eventDate: true,
       location: true,
-      // rsvps: {
-      //   select: {
-      //     status: true
-      //   }
-      // }
+      rsvps: {
+        select: {
+          status: true
+        }
+      }
     }
   } )
 
