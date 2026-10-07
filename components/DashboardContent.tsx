@@ -6,7 +6,19 @@ import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 
-const countByStatus = ( rsvps : { status: PrismaRsvpStatus } ) => {}
+const countByStatus = ( rsvps : { status: PrismaRsvpStatus }[] ) => {
+  let goingCount = 0
+  let maybeCount = 0
+  let notGoingCount = 0
+
+  for ( const rsvp of rsvps ) {
+    if ( rsvp.status === 'going' ) goingCount++
+    else if ( rsvp.status === 'maybe' ) maybeCount++
+    else if ( rsvp.status === 'not_going' ) notGoingCount++
+  }
+
+  return { goingCount, maybeCount, notGoingCount }
+}
 
 const DashboardContent = async ( { userId } : { userId: string } ) => {
   const rows = await prisma.event.findMany( {
