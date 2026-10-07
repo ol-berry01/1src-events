@@ -102,6 +102,20 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
                   <Badge variant={ 'secondary' } />
                   <Badge variant={ 'secondary' } />
                 </div>
+
+                <p>
+                  { 
+                    event.eventDate ? 
+                    new Date( event.eventDate ).toLocaleString() : 
+                    'No date set'
+                  }
+
+                  {
+                    event.location ? 
+                    ` - ${ event.location }` :
+                    ''
+                  }
+                </p>
               </CardHeader>
             </Card>
           ) )}
