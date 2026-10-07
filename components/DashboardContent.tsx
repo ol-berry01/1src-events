@@ -82,22 +82,33 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
               key={ event.id }
               className={ 'flex flex-col gap-2' }
             >
-              <CardHeader>
-                <div>
-                  <CardTitle>
+              <CardHeader
+                className={ 'space-y-2' }
+              >
+                <div
+                  className={ 'flex justify-between items-start gap-4' }
+                >
+                  <CardTitle
+                    className={ 'text-lg font-medium'}
+                  >
                     { event.title }
                   </CardTitle>
-                </div>
-                <Button
-                  asChild
-                >
-                  <Link
-                    href={ `/events/${ event.id }` }
+                  
+                  <Button
+                    size={ 'sm' }
+                    asChild
                   >
-                    Open
-                  </Link>
-                </Button>
-                <div>
+                    <Link
+                      href={ `/events/${ event.id }` }
+                    >
+                      Open event
+                    </Link>
+                  </Button>
+                </div>
+
+                <div
+                  className={ 'text-xs flex flex-wrap gap-2' }
+                >
                   <Badge variant={ 'secondary' } />
                   <Badge variant={ 'secondary' } />
                   <Badge variant={ 'secondary' } />
