@@ -24,6 +24,16 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
     }
   } )
 
+  const events = rows.map( ( event ) => ( 
+    {
+      id: event.id,
+      title: event.title,
+      eventDate: event.eventDate ? event.eventDate.toISOString() : null,
+      location: event.location
+    }
+
+  ) )
+
   return (
     <div
       className={ 'flex flex-1 flex-col gap-6' }
