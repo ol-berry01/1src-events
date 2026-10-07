@@ -73,7 +73,19 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
             <p className="text-[var(--muted-foreground)]] text-sm">Create your first event to start collecting RSVPs</p>
           </CardContent>
         </Card>
-       : '' }
+        : <div
+            className={ 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3' }
+          >
+          { events.map( ( event, index ) => (
+            <Card
+              key={ index }
+              className={ 'p-4 flex flex-col gap-2' }
+            >
+              <p>{ event.title }</p>
+            </Card>
+          ) )}
+        </div>
+       }
 
     </div>
   )
