@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 
+import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 
@@ -76,12 +77,32 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
         : <div
             className={ 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3' }
           >
-          { events.map( ( event, index ) => (
+          { events.map( ( event ) => (
             <Card
-              key={ index }
-              className={ 'p-4 flex flex-col gap-2' }
+              key={ event.id }
+              className={ 'flex flex-col gap-2' }
             >
-              <p>{ event.title }</p>
+              <CardHeader>
+                <div>
+                  <CardTitle>
+                    { event.title }
+                  </CardTitle>
+                </div>
+                <Button
+                  asChild
+                >
+                  <Link
+                    href={ `/events/${ event.id }` }
+                  >
+                    Open
+                  </Link>
+                </Button>
+                <div>
+                  <Badge variant={ 'secondary' } />
+                  <Badge variant={ 'secondary' } />
+                  <Badge variant={ 'secondary' } />
+                </div>
+              </CardHeader>
             </Card>
           ) )}
         </div>
