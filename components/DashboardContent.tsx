@@ -1,9 +1,12 @@
-import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
+import type { RsvpStatus as PrismaRsvpStatus } from '@/app/generated/prisma/client'
 
+import Link from 'next/link'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
+
+const countByStatus = ( rsvps : { status: PrismaRsvpStatus } ) => {}
 
 const DashboardContent = async ( { userId } : { userId: string } ) => {
   const rows = await prisma.event.findMany( {
