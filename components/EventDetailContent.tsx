@@ -33,9 +33,41 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
   }
 
   const counts = countByStatus( row.rsvps )
+
+  const event = {
+    id: row.id,
+    title: row.title,
+    description: row.description,
+    location: row.location,
+    eventDate: row.eventDate ? row.eventDate.toISOString() : null,
+    inviteToken: row.invite?.token ?? null,
+    goingCount: counts.goingCount,
+    maybeCount: counts.maybeCount,
+    notGoingCount: counts.notGoingCount,
+  }
   
   return (
-    <div>EventDetailContent</div>
+    <div>
+      <div>
+        <div>
+          <h1>
+            { event.title }
+          </h1>
+          <p>
+            { 
+              event.eventDate ? 
+              new Date( event.eventDate ).toLocaleString() : 
+              'No date set' 
+            }
+          </p>
+          { 
+            event.description ?
+            <p>{ event.description }</p> :
+            null
+          }
+        </div>
+      </div>
+    </div>
   )
 }
 
