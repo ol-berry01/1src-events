@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma'
 import { countByStatus } from './DashboardContent'
 
 import { notFound } from 'next/navigation'
+import { Button } from './ui/button'
+import Link from 'next/link'
 
 const EventDetailContent = async ( { userId, eventId } : { userId : string, eventId : string } ) => {
   const row = await prisma.event.findFirst( {
@@ -50,9 +52,12 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     <div>
       <div>
         <div>
+          {/* event - title */}
           <h1>
             { event.title }
           </h1>
+
+          {/* event - date */}
           <p>
             { 
               event.eventDate ? 
@@ -60,12 +65,31 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
               'No date set' 
             }
           </p>
+
+          {/* event - location */}
+          { 
+            event.location ?
+            <p>{ ` - ${ event.location }` }</p> :
+            null
+          }
+
+          {/* event - description */}
           { 
             event.description ?
             <p>{ event.description }</p> :
             null
           }
         </div>
+
+        <Button
+          asChild
+        >
+          <Link
+          href={ '/dashboard' }
+          >
+            Back to dashboard
+          </Link>
+        </Button>
       </div>
     </div>
   )
