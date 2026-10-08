@@ -6,7 +6,7 @@ import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 
-const countByStatus = ( rsvps : { status: PrismaRsvpStatus }[] ) => {
+export const countByStatus = ( rsvps : { status: PrismaRsvpStatus }[] ) => {
   let goingCount = 0
   let maybeCount = 0
   let notGoingCount = 0

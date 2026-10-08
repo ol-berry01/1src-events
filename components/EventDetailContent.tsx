@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma'
+import { countByStatus } from './DashboardContent'
 
 import { notFound } from 'next/navigation'
 
@@ -30,6 +31,8 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
   if ( ! row ) {
     notFound()
   }
+
+  const counts = countByStatus( row.rsvps )
   
   return (
     <div>EventDetailContent</div>
