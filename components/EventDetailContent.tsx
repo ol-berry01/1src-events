@@ -4,6 +4,8 @@ import { countByStatus } from './DashboardContent'
 import { notFound } from 'next/navigation'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
+import { Card, CardContent, CardHeader } from './ui/card'
+import { Form } from './ui/form'
 import Link from 'next/link'
 
 const EventDetailContent = async ( { userId, eventId } : { userId : string, eventId : string } ) => {
@@ -123,6 +125,17 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
           Not going { event.notGoingCount }
         </Badge>
       </div>
+
+      <Card>
+        <CardHeader>Invite link</CardHeader>
+        <CardContent>
+          <p>
+            Share this link with guests so they can RSVP without creating an account
+          </p>
+
+          <Form><Button>Generate link</Button></Form>
+        </CardContent>
+      </Card>
     </div>
   )
 }
