@@ -49,11 +49,19 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
   }
   
   return (
-    <div>
-      <div>
-        <div>
+    <div
+      className={ 'flex flex-col gap-6'}
+    >
+      <div
+        className={ 'flex flex-wrap justify-between items-start gap-4' }
+      >
+        <div
+          className={ 'space-y-2' }
+        >
           {/* event - title */}
-          <h1>
+          <h1
+            className={ 'text-2xl font-semibold tracking-tight' }
+          >
             { event.title }
           </h1>
 
@@ -64,28 +72,33 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
               new Date( event.eventDate ).toLocaleString() : 
               'No date set' 
             }
+
+            {/* event - location */}
+            { 
+              event.location ?
+              ' - ' + event.location :
+              null
+            }
           </p>
 
-          {/* event - location */}
-          { 
-            event.location ?
-            <p>{ ` - ${ event.location }` }</p> :
-            null
-          }
+          
 
           {/* event - description */}
           { 
             event.description ?
-            <p>{ event.description }</p> :
+            <p
+              className={ 'text-[var(--muted-foreground)] max-w-2xl text-sm' }
+            >{ event.description }</p> :
             null
           }
         </div>
 
         <Button
+          variant={ 'outline' }
           asChild
         >
           <Link
-          href={ '/dashboard' }
+            href={ '/dashboard' }
           >
             Back to dashboard
           </Link>
