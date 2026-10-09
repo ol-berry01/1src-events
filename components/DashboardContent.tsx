@@ -125,9 +125,7 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
                 <div
                   className={ 'text-xs flex flex-wrap gap-2' }
                 >
-                  <Badge 
-                    variant={ 'secondary' }
-                  >
+                  <Badge>
                     Going { event.goingCount }
                   </Badge>
                   <Badge 

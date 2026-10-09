@@ -3,6 +3,7 @@ import { countByStatus } from './DashboardContent'
 
 import { notFound } from 'next/navigation'
 import { Button } from './ui/button'
+import { Badge } from './ui/badge'
 import Link from 'next/link'
 
 const EventDetailContent = async ( { userId, eventId } : { userId : string, eventId : string } ) => {
@@ -103,6 +104,24 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
             Back to dashboard
           </Link>
         </Button>
+      </div>
+
+      <div 
+        className={ 'text-xs flex flex-wrap gap-2' }
+      >
+        <Badge>
+          Going { event.goingCount }
+        </Badge>
+        <Badge 
+          variant={ 'secondary' }
+        >
+          Maybe { event.maybeCount }
+        </Badge>
+        <Badge 
+          variant={ 'secondary' }
+        >
+          Not going { event.notGoingCount }
+        </Badge>
       </div>
     </div>
   )
