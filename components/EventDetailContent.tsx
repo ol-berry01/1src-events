@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma'
+// import { useForm } from 'react-hook-form'
 import { countByStatus } from './DashboardContent'
 
 import { notFound } from 'next/navigation'
@@ -9,6 +10,8 @@ import { Form } from './ui/form'
 import Link from 'next/link'
 
 const EventDetailContent = async ( { userId, eventId } : { userId : string, eventId : string } ) => {
+  // const form = useForm()
+
   const row = await prisma.event.findFirst( {
     where: {
       id: eventId,
@@ -128,12 +131,28 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
 
       <Card>
         <CardHeader>Invite link</CardHeader>
-        <CardContent>
-          <p>
+        <CardContent
+          className={ 'space-y-4' }
+        >
+          <p
+            className={ 'text-[var(--muted-foreground)] text-sm' }
+          >
             Share this link with guests so they can RSVP without creating an account
           </p>
 
-          <Form><Button>Generate link</Button></Form>
+          {/* <Form
+            { ...form }
+          > */}
+            <form 
+              action={ createInviteLink }
+            >
+              <Button
+                type={ 'submit' }
+              >
+                Generate link
+              </Button>
+            </form>
+          {/* </Form> */}
         </CardContent>
       </Card>
     </div>
