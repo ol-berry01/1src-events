@@ -44,10 +44,19 @@ const createEventAction = async ( formData: FormData ) => {
 
 }
 
-const createInviteLinkAction = async ( formData: FormData ) => {
+const createInviteLinkAction = async ( eventId: string ) => {
   const session = await getSession()
   const userId = session?.data?.user?.id
-  const input = parseCreateEvent( formData )
+
+  const owns = await prisma.event.findFirst( {
+    where: {
+      id: eventId,
+      ownerUserId: userId
+    },
+    select: {
+      id: true
+    }
+  } )
 
   try {
     const created = await prisma.event.create( {
