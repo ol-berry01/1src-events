@@ -44,4 +44,27 @@ const createEventAction = async ( formData: FormData ) => {
 
 }
 
-export default createEventAction
+const createInviteLinkAction = async ( formData: FormData ) => {
+  const session = await getSession()
+  const userId = session?.data?.user?.id
+  const input = parseCreateEvent( formData )
+
+  try {
+    const created = await prisma.event.create( {
+      data: {
+        ownerUserId: userId,
+        title: input.title,
+        description: input.description,
+        location: input.location,
+        eventDate: input.eventDate ? new Date( input.eventDate ) : null
+      }
+    } )
+
+    redirect( `/events/${ created.id }` )
+  } catch ( error ) {
+    console.error( error )
+  }
+
+}
+
+export { createEventAction, createInviteLinkAction }

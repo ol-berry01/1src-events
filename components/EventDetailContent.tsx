@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma'
 // import { useForm } from 'react-hook-form'
 import { countByStatus } from './DashboardContent'
 
+import { createInviteLinkAction } from '@/lib/actions/events'
+
 import { notFound } from 'next/navigation'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
@@ -53,6 +55,11 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     maybeCount: counts.maybeCount,
     notGoingCount: counts.notGoingCount,
   }
+
+  const createInviteActionForEvent = createInviteLinkAction.bind(
+    null,
+    event.id
+  )
   
   return (
     <div
@@ -144,7 +151,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
             { ...form }
           > */}
             <form 
-              action={ createInviteLink }
+              action={ createInviteActionForEvent }
             >
               <Button
                 type={ 'submit' }
