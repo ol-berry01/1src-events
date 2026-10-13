@@ -60,6 +60,8 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     null,
     event.id
   )
+
+  const inviteUrl = event.inviteToken ? `${ process.env.NEXT_PUBLIC_APP_URL ?? '' }/invite/${ event.inviteToken }` : null
   
   return (
     <div
@@ -147,19 +149,15 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
             Share this link with guests so they can RSVP without creating an account
           </p>
 
-          {/* <Form
-            { ...form }
-          > */}
-            <form 
-              action={ createInviteActionForEvent }
+          <form 
+            action={ createInviteActionForEvent }
+          >
+            <Button
+              type={ 'submit' }
             >
-              <Button
-                type={ 'submit' }
-              >
-                Generate link
-              </Button>
-            </form>
-          {/* </Form> */}
+              Generate link
+            </Button>
+          </form>
         </CardContent>
       </Card>
     </div>
