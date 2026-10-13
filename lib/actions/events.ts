@@ -62,21 +62,20 @@ const createInviteLinkAction = async ( eventId: string ) => {
     throw new Error( 'No events found' )
   }
 
-  try {
-    const created = await prisma.event.create( {
-      data: {
-        ownerUserId: userId,
-        title: input.title,
-        description: input.description,
-        location: input.location,
-        eventDate: input.eventDate ? new Date( input.eventDate ) : null
-      }
-    } )
+  const token = crypto.randomUUID().replace( /-/g, '' )
 
-    redirect( `/events/${ created.id }` )
-  } catch ( error ) {
-    console.error( error )
-  }
+  await prisma.eventInvite.upsert( {
+    where: {
+      eventId
+    },
+    create: {
+      eventId,
+      token
+    },
+    update: {
+      token
+    }
+  } )
 
 }
 
