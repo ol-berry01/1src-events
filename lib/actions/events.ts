@@ -58,6 +58,10 @@ const createInviteLinkAction = async ( eventId: string ) => {
     }
   } )
 
+  if ( ! owns ) {
+    throw new Error( 'No events found' )
+  }
+
   try {
     const created = await prisma.event.create( {
       data: {
