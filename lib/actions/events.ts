@@ -64,18 +64,32 @@ const createInviteLinkAction = async ( eventId: string ) => {
 
   const token = crypto.randomUUID().replace( /-/g, '' )
 
-  await prisma.eventInvite.upsert( {
+  const existing = await prisma.eventInvite.findFirst( {
     where: {
       eventId
     },
-    create: {
-      eventId,
-      token
-    },
-    update: {
-      token
+    select: {
+      id: true
     }
   } )
+
+  if ( existing ) {
+    await prisma.eventInvite.update( {
+      where: {
+        id: existing.id
+      },
+      data: {
+        token
+      }
+    } )
+  } else {
+    await prisma.eventInvite.create( {
+      data: {
+        eventId,
+        token
+      }
+    } )
+  }
 
 }
 
