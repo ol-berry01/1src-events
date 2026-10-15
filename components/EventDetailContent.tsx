@@ -50,7 +50,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     description: row.description,
     location: row.location,
     eventDate: row.eventDate ? row.eventDate.toISOString() : null,
-    inviteToken: row.invite?.token ?? null,
+    inviteToken: row.invite[0]?.token ?? null,
     goingCount: counts.goingCount,
     maybeCount: counts.maybeCount,
     notGoingCount: counts.notGoingCount,
@@ -148,6 +148,15 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
           >
             Share this link with guests so they can RSVP without creating an account
           </p>
+
+          { inviteUrl ? 
+            (
+              <div
+                className={ 'bg-[var(--surface)] p-2 border border-[var(--border)] rounded-md text-sm' }
+              >{ inviteUrl }</div>
+            ) : 
+            <p>No invite link generated</p>
+          }
 
           <form 
             action={ createInviteActionForEvent }
