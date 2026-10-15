@@ -1,3 +1,5 @@
+import InviteRsvpContent from '@/components/InviteRsvpContent'
+
 const EventInvite = async ( 
   { 
     params,
@@ -8,10 +10,13 @@ const EventInvite = async (
     searchParams: Promise<{ submitted? : string }>
   } ) => {
   const { token } = await params
-  const { submitted } = await searchParams
+  const query = await searchParams
 
   return (
-    <p>EventInvite</p>
+    <InviteRsvpContent 
+      token={ token }
+      submitted={ query.submitted === '1' }
+    />
   )
 }
 
