@@ -1,5 +1,7 @@
 import { prisma } from '@/lib/prisma'
 
+import { notFound } from 'next/navigation'
+
 const InviteRsvpContent = async ( 
   { 
     token,
@@ -24,6 +26,10 @@ const InviteRsvpContent = async (
       }
     }
   } )
+
+  if ( ! row ) {
+    notFound()
+  }
 
   return (
     <div
