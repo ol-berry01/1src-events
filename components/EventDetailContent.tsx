@@ -153,9 +153,14 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
             (
               <div
                 className={ 'bg-[var(--surface)] p-2 border border-[var(--border)] rounded-md text-sm' }
-              >{ inviteUrl }</div>
+              >
+                { inviteUrl }
+              </div>
             ) : 
-            <p>No invite link generated</p>
+            <p
+              className={ 'text-[var(--muted-foreground)] text-sm' }>
+              No invite link generated
+            </p>
           }
 
           <form 
