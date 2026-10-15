@@ -12,7 +12,17 @@ const InviteRsvpContent = async (
     where: {
       token
     },
-    include: {}
+    include: {
+      event: {
+        select: {
+          id: true,
+          title: true,
+          description: true,
+          location: true,
+          eventDate: true
+        }
+      }
+    }
   } )
 
   return (
