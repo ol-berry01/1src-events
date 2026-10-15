@@ -7,3 +7,10 @@ export const proxy = async ( request : NextRequest ) => {
     loginUrl: '/auth/sign-in'
   } )( request )
 }
+
+export const config = {
+  matcher: [
+    '/dashboard/:path*',
+    '/events/:path*'
+  ]
+}
