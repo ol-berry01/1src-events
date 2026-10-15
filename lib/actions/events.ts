@@ -44,4 +44,53 @@ const createEventAction = async ( formData: FormData ) => {
 
 }
 
-export default createEventAction
+const createInviteLinkAction = async ( eventId: string ) => {
+  const session = await getSession()
+  const userId = session?.data?.user?.id
+
+  const owns = await prisma.event.findFirst( {
+    where: {
+      id: eventId,
+      ownerUserId: userId
+    },
+    select: {
+      id: true
+    }
+  } )
+
+  if ( ! owns ) {
+    throw new Error( 'No events found' )
+  }
+
+  const token = crypto.randomUUID().replace( /-/g, '' )
+
+  const existing = await prisma.eventInvite.findFirst( {
+    where: {
+      eventId
+    },
+    select: {
+      id: true
+    }
+  } )
+
+  if ( existing ) {
+    await prisma.eventInvite.update( {
+      where: {
+        id: existing.id
+      },
+      data: {
+        token
+      }
+    } )
+  } else {
+    await prisma.eventInvite.create( {
+      data: {
+        eventId,
+        token
+      }
+    } )
+  }
+
+}
+
+export { createEventAction, createInviteLinkAction }

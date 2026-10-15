@@ -1,0 +1,181 @@
+import { prisma } from '@/lib/prisma'
+// import { useForm } from 'react-hook-form'
+import { countByStatus } from './DashboardContent'
+
+import { createInviteLinkAction } from '@/lib/actions/events'
+
+import { notFound } from 'next/navigation'
+import { Button } from './ui/button'
+import { Badge } from './ui/badge'
+import { Card, CardContent, CardHeader } from './ui/card'
+import { Form } from './ui/form'
+import Link from 'next/link'
+
+const EventDetailContent = async ( { userId, eventId } : { userId : string, eventId : string } ) => {
+  // const form = useForm()
+
+  const row = await prisma.event.findFirst( {
+    where: {
+      id: eventId,
+      ownerUserId: userId
+    },
+    select: {
+      id: true,
+      title: true,
+      description: true,
+      location: true,
+      eventDate: true,
+      invite: {
+        select: {
+          token: true
+        }
+      },
+      rsvps: {
+        select: {
+          status: true
+        }
+      }
+    }
+  } )
+
+  if ( ! row ) {
+    notFound()
+  }
+
+  const counts = countByStatus( row.rsvps )
+
+  const event = {
+    id: row.id,
+    title: row.title,
+    description: row.description,
+    location: row.location,
+    eventDate: row.eventDate ? row.eventDate.toISOString() : null,
+    inviteToken: row.invite[0]?.token ?? null,
+    goingCount: counts.goingCount,
+    maybeCount: counts.maybeCount,
+    notGoingCount: counts.notGoingCount,
+  }
+
+  const createInviteActionForEvent = createInviteLinkAction.bind(
+    null,
+    event.id
+  )
+
+  const inviteUrl = event.inviteToken ? `${ process.env.NEXT_PUBLIC_APP_URL ?? '' }/invite/${ event.inviteToken }` : null
+  
+  return (
+    <div
+      className={ 'flex flex-col gap-6'}
+    >
+      <div
+        className={ 'flex flex-wrap justify-between items-start gap-4' }
+      >
+        <div
+          className={ 'space-y-2' }
+        >
+          {/* event - title */}
+          <h1
+            className={ 'text-2xl font-semibold tracking-tight' }
+          >
+            { event.title }
+          </h1>
+
+          {/* event - date */}
+          <p>
+            { 
+              event.eventDate ? 
+              new Date( event.eventDate ).toLocaleString() : 
+              'No date set' 
+            }
+
+            {/* event - location */}
+            { 
+              event.location ?
+              ' - ' + event.location :
+              null
+            }
+          </p>
+
+          
+
+          {/* event - description */}
+          { 
+            event.description ?
+            <p
+              className={ 'text-[var(--muted-foreground)] max-w-2xl text-sm' }
+            >{ event.description }</p> :
+            null
+          }
+        </div>
+
+        <Button
+          variant={ 'outline' }
+          asChild
+        >
+          <Link
+            href={ '/dashboard' }
+          >
+            Back to dashboard
+          </Link>
+        </Button>
+      </div>
+
+      <div 
+        className={ 'text-xs flex flex-wrap gap-2' }
+      >
+        <Badge>
+          Going { event.goingCount }
+        </Badge>
+        <Badge 
+          variant={ 'secondary' }
+        >
+          Maybe { event.maybeCount }
+        </Badge>
+        <Badge 
+          variant={ 'secondary' }
+        >
+          Not going { event.notGoingCount }
+        </Badge>
+      </div>
+
+      <Card>
+        <CardHeader>Invite link</CardHeader>
+        <CardContent
+          className={ 'space-y-4' }
+        >
+          <p
+            className={ 'text-[var(--muted-foreground)] text-sm' }
+          >
+            Share this link with guests so they can RSVP without creating an account
+          </p>
+
+          { inviteUrl ? 
+            (
+              <div
+                className={ 'bg-[var(--surface)] p-2 border border-[var(--border)] rounded-md text-sm' }
+              >
+                { inviteUrl }
+              </div>
+            ) : 
+            <p
+              className={ 'text-[var(--muted-foreground)] text-sm' }>
+              No invite link generated
+            </p>
+          }
+
+          <form 
+            action={ createInviteActionForEvent }
+          >
+            <Button
+              type={ 'submit' }
+            >
+              Generate link
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
+  )
+}
+
+export default EventDetailContent
