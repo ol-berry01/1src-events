@@ -2,10 +2,11 @@ import { prisma } from '@/lib/prisma'
 
 import { notFound } from 'next/navigation'
 
-import { Card, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Input } from './ui/input'
 
-const InviteRsvpContent = async ( 
+const InviteRsvpContent = async (
   { 
     token,
     submitted 
@@ -78,25 +79,32 @@ const InviteRsvpContent = async (
             null
           }
         </CardHeader>
+
+        <CardContent>
+            <form action={ '' }>
+              {/* form - name */}
+              <div className={ 'flex flex-col gap-2' }>
+                <label 
+                  htmlFor={ 'name' } 
+                  className={ 'text-sm font-medium' }
+                >
+                  Name
+                  <span 
+                    className={ 'text-purple-500' }
+                  >
+                    *
+                  </span>
+                </label>
+                <Input
+                  id={ 'name' }
+                  name={ 'name' }
+                  placeholder={ 'Your name' }
+                  required
+                />
+              </div>
+            </form>
+        </CardContent>
       </Card>
-      <div
-        className={ 'flex flex-1 flex-col gap-6' }
-      >
-        <div
-          className={ 'flex flex-wrap justify-between items-center gap-3' }
-        >
-          <div>
-            <h1
-              className={ 'text-2xl font-semibold tracking-tight' }
-            >
-            </h1>
-            <p
-              className={ 'text-muted-foreground text-sm'}
-            >
-            </p>
-          </div>
-        </div>
-      </div>
     </div>
   )
 }
