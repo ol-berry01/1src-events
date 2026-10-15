@@ -34,6 +34,7 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
       >
         <NeonAuthUIProvider
           authClient={ authClient }
+          defaultTheme={ 'dark' }
         >
           <header
             className={ 'bg-[var(--surface)]/90 border-b border-[var(--border)] backdrop-blur' }
