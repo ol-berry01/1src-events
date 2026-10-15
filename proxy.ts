@@ -1,6 +1,16 @@
-import { NextRequest } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 
-export const proxy = async ( request : NextRequest ) => {
+const isServerActionPost = ( request : NextRequest ) => {
+  if ( request.method === 'POST' ) return false
+
+  const h = request.headers
+  return Boolean( h.get( 'Next-Action' ) ?? h.get( 'next-action' ) ) 
+}
+
+const proxy = async ( request : NextRequest ) => {
+  if ( isServerActionPost( request ) ) {
+    return NextResponse.next()
+  }
   const { auth } = await import( '@/lib/auth/server' )
 
   return auth.middleware( {
@@ -14,3 +24,5 @@ export const config = {
     '/events/:path*'
   ]
 }
+
+export default proxy
