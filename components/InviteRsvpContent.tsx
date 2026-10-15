@@ -31,6 +31,14 @@ const InviteRsvpContent = async (
     notFound()
   }
 
+  const e = row.event
+  const event = {
+    title: e.title,
+    description: e.description,
+    location: e.location,
+    eventDate: e.eventDate ? e.eventDate.toISOString() : null
+  }
+
   return (
     <div
       className={ 'flex flex-1 flex-col gap-6' }
