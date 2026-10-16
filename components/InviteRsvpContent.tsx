@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Button } from './ui/button'
 import { Input } from './ui/input'
 
 const InviteRsvpContent = async (
@@ -164,6 +165,12 @@ const InviteRsvpContent = async (
                   </option>
                 </select>
               </div>
+
+              <Button
+                type={ 'submit' }
+              >
+                Submit
+              </Button>
             </form>
         </CardContent>
       </Card>
