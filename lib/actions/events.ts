@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation'
 import { getSession } from '../auth/server'
 import { prisma } from '../prisma'
+import { RsvpStatus } from '@/app/generated/prisma/enums'
 
 const parseCreateEvent = ( formData: FormData ) => {
   const title = String( formData.get( 'title' ) ??  '' ).trim()
@@ -36,6 +37,14 @@ const parseRsvp = ( formData: FormData ) => {
   if ( ! isRsvpStatus( status ) ) {
     throw new Error( 'Invalid RSVP status' )
   }
+}
+
+const RSVP_STATUSES = [ 'going', 'maybe', 'not_going' ] as const
+
+const isRsvpStatus = ( s: string ) : s is RsvpStatus => {
+  return (
+    RSVP_STATUSES as readonly string[]
+  ).includes( s )
 }
 
 const createEventAction = async ( formData: FormData ) => {
