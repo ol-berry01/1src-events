@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma'
+import { submitOrUpdateRsvpAction } from '@/lib/actions/events'
 
 import { notFound } from 'next/navigation'
 
@@ -43,6 +44,11 @@ const InviteRsvpContent = async (
     location: e.location,
     eventDate: e.eventDate ? e.eventDate.toISOString() : null
   }
+
+  const submitRsvpForToken = submitOrUpdateRsvpAction.bind( 
+    null,
+    token
+  )
 
   return (
     <div className={ 'w-full max-w-2xl mx-auto' }>
@@ -91,7 +97,7 @@ const InviteRsvpContent = async (
           }
 
           <form 
-            action={ '' }
+            action={ submitRsvpForToken }
             className={ 'flex flex-col gap-2' }
           >
             {/* form - name */}

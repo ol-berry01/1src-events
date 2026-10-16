@@ -93,4 +93,6 @@ const createInviteLinkAction = async ( eventId: string ) => {
 
 }
 
-export { createEventAction, createInviteLinkAction }
+const submitOrUpdateRsvpAction = async ( ) => {}
+
+export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction }
