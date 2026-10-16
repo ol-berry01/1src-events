@@ -129,6 +129,21 @@ const submitOrUpdateRsvpAction = async (
 ) => {
   const input = parseRsvp( formData )
 
+  const invite  = await prisma.eventInvite.findFirst( {
+    where: {
+      token
+    },
+    select: {
+      id: true,
+      eventId: true,
+      event: {
+        select: {
+          id: true
+        }
+      }
+    }
+  } )
+
   // if ( existing ) {
   //   await prisma.eventInvite.update( {
   //     where: {
