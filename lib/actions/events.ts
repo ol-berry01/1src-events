@@ -21,6 +21,23 @@ const parseCreateEvent = ( formData: FormData ) => {
   }
 }
 
+const parseRsvp = ( formData: FormData ) => {
+  const name = String( formData.get( 'name' ) ?? '' ).trim()
+  if ( name.length < 2 || name.length > 120 ) {
+    throw new Error( 'Name must be between 2 and 120 characters' )
+  }
+
+  const email = String( formData.get( 'email' ) ?? '' ).trim()
+  if ( name.length < 3 || name.length > 320 || ! email.includes( '@' ) ) {
+    throw new Error( 'Email must be between 3 and 320 characters and include an @ symbol' )
+  }
+
+  const status = String( formData.get( 'status' ) ?? '' ).trim()
+  if ( ! isRsvpStatus( status ) ) {
+    throw new Error( 'Invalid RSVP status' )
+  }
+}
+
 const createEventAction = async ( formData: FormData ) => {
   const session = await getSession()
   const userId = session?.data?.user?.id
@@ -93,6 +110,29 @@ const createInviteLinkAction = async ( eventId: string ) => {
 
 }
 
-const submitOrUpdateRsvpAction = async ( ) => {}
+const submitOrUpdateRsvpAction = async ( 
+  token : string,
+  formData: FormData
+) => {
+  const input = parseRsvp( formData )
+
+  // if ( existing ) {
+  //   await prisma.eventInvite.update( {
+  //     where: {
+  //       id: existing.id
+  //     },
+  //     data: {
+  //       token
+  //     }
+  //   } )
+  // } else {
+  //   await prisma.eventInvite.create( {
+  //     data: {
+  //       eventId,
+  //       token
+  //     }
+  //   } )
+  // }
+}
 
 export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction }
