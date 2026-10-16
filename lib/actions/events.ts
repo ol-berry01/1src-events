@@ -22,6 +22,14 @@ const parseCreateEvent = ( formData: FormData ) => {
   }
 }
 
+const RSVP_STATUSES = [ 'going', 'maybe', 'not_going' ] as const
+
+const isRsvpStatus = ( s: string ) : s is RsvpStatus => {
+  return (
+    RSVP_STATUSES as readonly string[]
+  ).includes( s )
+}
+
 const parseRsvp = ( formData: FormData ) => {
   const name = String( formData.get( 'name' ) ?? '' ).trim()
   if ( name.length < 2 || name.length > 120 ) {
@@ -37,15 +45,11 @@ const parseRsvp = ( formData: FormData ) => {
   if ( ! isRsvpStatus( status ) ) {
     throw new Error( 'Invalid RSVP status' )
   }
+
+  return { name, email, status }
 }
 
-const RSVP_STATUSES = [ 'going', 'maybe', 'not_going' ] as const
 
-const isRsvpStatus = ( s: string ) : s is RsvpStatus => {
-  return (
-    RSVP_STATUSES as readonly string[]
-  ).includes( s )
-}
 
 const createEventAction = async ( formData: FormData ) => {
   const session = await getSession()
