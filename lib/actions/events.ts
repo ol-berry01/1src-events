@@ -144,6 +144,10 @@ const submitOrUpdateRsvpAction = async (
     }
   } )
 
+  if ( ! invite ) {
+    throw new Error( 'Invite link not found' )
+  }
+
   // if ( existing ) {
   //   await prisma.eventInvite.update( {
   //     where: {
