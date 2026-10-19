@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation'
 import { getSession } from '../auth/server'
 import { prisma } from '../prisma'
+import { RsvpStatus } from '@/app/generated/prisma/enums'
 
 const parseCreateEvent = ( formData: FormData ) => {
   const title = String( formData.get( 'title' ) ??  '' ).trim()
@@ -20,6 +21,35 @@ const parseCreateEvent = ( formData: FormData ) => {
     eventDate: eventDate.length ? eventDate : null
   }
 }
+
+const RSVP_STATUSES = [ 'going', 'maybe', 'not_going' ] as const
+
+const isRsvpStatus = ( s: string ) : s is RsvpStatus => {
+  return (
+    RSVP_STATUSES as readonly string[]
+  ).includes( s )
+}
+
+const parseRsvp = ( formData: FormData ) => {
+  const name = String( formData.get( 'name' ) ?? '' ).trim()
+  if ( name.length < 2 || name.length > 120 ) {
+    throw new Error( 'Name must be between 2 and 120 characters' )
+  }
+
+  const email = String( formData.get( 'email' ) ?? '' ).trim()
+  if ( name.length < 3 || name.length > 320 || ! email.includes( '@' ) ) {
+    throw new Error( 'Email must be between 3 and 320 characters and include an @ symbol' )
+  }
+
+  const status = String( formData.get( 'status' ) ?? '' ).trim()
+  if ( ! isRsvpStatus( status ) ) {
+    throw new Error( 'Invalid RSVP status' )
+  }
+
+  return { name, email, status }
+}
+
+
 
 const createEventAction = async ( formData: FormData ) => {
   const session = await getSession()
@@ -93,4 +123,75 @@ const createInviteLinkAction = async ( eventId: string ) => {
 
 }
 
-export { createEventAction, createInviteLinkAction }
+const submitOrUpdateRsvpAction = async ( 
+  token : string,
+  formData: FormData
+) => {
+  const input = parseRsvp( formData )
+
+  const invite  = await prisma.eventInvite.findFirst( {
+    where: {
+      token
+    },
+    select: {
+      id: true,
+      eventId: true,
+      event: {
+        select: {
+          id: true
+        }
+      }
+    }
+  } )
+
+  if ( ! invite ) {
+    throw new Error( 'Invite link not found' )
+  }
+
+  const eventId = invite.event.id
+  const emailNormalized = input.email.toLowerCase()
+
+  await prisma.eventRsvp.upsert( {
+    where: {
+      eventId_emailNormalized: {
+        eventId,
+        emailNormalized
+      }
+    },
+    create: {
+      eventId,
+      inviteId: invite.id,
+      name: input.name,
+      email: input.email,
+      emailNormalized,
+      status: input.status as RsvpStatus
+    },
+    update: {
+      name: input.name,
+      status: input.status as RsvpStatus,
+      respondedAt: new Date()
+    }
+  } )
+
+  redirect( `/invite/${ token }?submitted=1` )
+
+  // if ( existing ) {
+  //   await prisma.eventInvite.update( {
+  //     where: {
+  //       id: existing.id
+  //     },
+  //     data: {
+  //       token
+  //     }
+  //   } )
+  // } else {
+  //   await prisma.eventInvite.create( {
+  //     data: {
+  //       eventId,
+  //       token
+  //     }
+  //   } )
+  // }
+}
+
+export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction }
