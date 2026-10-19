@@ -148,6 +148,9 @@ const submitOrUpdateRsvpAction = async (
     throw new Error( 'Invite link not found' )
   }
 
+  const eventId = invite.event.id
+  const emailNormalised = input.email.toLowerCase()
+
   // if ( existing ) {
   //   await prisma.eventInvite.update( {
   //     where: {
