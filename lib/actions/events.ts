@@ -163,6 +163,7 @@ const submitOrUpdateRsvpAction = async (
       inviteId: invite.id,
       name: input.name,
       email: input.email,
+      emailNormalized,
       status: input.status as RsvpStatus
     },
     update: {
