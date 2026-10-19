@@ -56,6 +56,8 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     notGoingCount: counts.notGoingCount,
   }
 
+  const rsvpRows = await prisma.eventRsvp.findMany( {} )
+
   const createInviteActionForEvent = createInviteLinkAction.bind(
     null,
     event.id
@@ -182,6 +184,9 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
             Attendees
           </CardTitle>
         </CardHeader>
+        <CardContent>
+          { rsvps }
+        </CardContent>
       </Card>
     </div>
   )
