@@ -173,6 +173,8 @@ const submitOrUpdateRsvpAction = async (
     }
   } )
 
+  redirect( `/invite/${ token }?submitted=1` )
+
   // if ( existing ) {
   //   await prisma.eventInvite.update( {
   //     where: {
