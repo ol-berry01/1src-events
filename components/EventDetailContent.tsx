@@ -7,7 +7,7 @@ import { createInviteLinkAction } from '@/lib/actions/events'
 import { notFound } from 'next/navigation'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
-import { Card, CardContent, CardHeader } from './ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Form } from './ui/form'
 import Link from 'next/link'
 
@@ -173,6 +173,15 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
             </Button>
           </form>
         </CardContent>
+      </Card>
+
+      {/* attendees */}
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            Attendees
+          </CardTitle>
+        </CardHeader>
       </Card>
     </div>
   )
