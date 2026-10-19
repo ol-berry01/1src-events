@@ -149,7 +149,28 @@ const submitOrUpdateRsvpAction = async (
   }
 
   const eventId = invite.event.id
-  const emailNormalised = input.email.toLowerCase()
+  const emailNormalized = input.email.toLowerCase()
+
+  await prisma.eventRsvp.upsert( {
+    where: {
+      eventId_emailNormalized: {
+        eventId,
+        emailNormalized
+      }
+    },
+    create: {
+      eventId,
+      inviteId: invite.id,
+      name: input.name,
+      email: input.email,
+      status: input.status as RsvpStatus
+    },
+    update: {
+      name: input.name,
+      status: input.status as RsvpStatus,
+      respondedAt: new Date()
+    }
+  } )
 
   // if ( existing ) {
   //   await prisma.eventInvite.update( {
