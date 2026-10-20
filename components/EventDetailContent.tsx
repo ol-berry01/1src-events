@@ -9,6 +9,7 @@ import { Button } from './ui/button'
 import { Badge } from './ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Form } from './ui/form'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import Link from 'next/link'
 
 const EventDetailContent = async ( { userId, eventId } : { userId : string, eventId : string } ) => {
@@ -73,11 +74,27 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
   } )
 
   const rsvps = rsvpRows.map( ( r ) => (
-    <div
+    <TableRow
       key={ r.id }
     >
-      { r.id }
-    </div>
+      <TableCell>
+        { r.name }
+      </TableCell>
+      <TableCell>
+        { r.email }
+      </TableCell>
+      <TableCell>
+        <Badge
+          variant={ r.status === 'going' ? 'default' : r.status === 'maybe' ? 'secondary' : 'outline' }
+          className={ 'capitalize' }
+        >
+          { r.status === 'not_going' ? 'Not going' : r.status }
+        </Badge>
+      </TableCell>
+      <TableCell>
+        { r.respondedAt ? new Date( r.respondedAt ).toLocaleDateString() : 'N/A' }
+      </TableCell>
+    </TableRow>
   ) )
 
   const createInviteActionForEvent = createInviteLinkAction.bind(
@@ -209,8 +226,25 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
         <CardContent>
           { 
             rsvps.length > 0 ? 
-            rsvps :
-            <p>No attendees yet</p>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Updated</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                { rsvps }
+              </TableBody>
+            </Table>
+            :
+            <p
+              className={ 'text-muted-foreground text-sm' }
+            >
+              No attendees yet
+            </p>
           }
         </CardContent>
       </Card>
