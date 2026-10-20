@@ -7,8 +7,9 @@ import { createInviteLinkAction } from '@/lib/actions/events'
 import { notFound } from 'next/navigation'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
-import { Card, CardContent, CardHeader } from './ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Form } from './ui/form'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import Link from 'next/link'
 
 const EventDetailContent = async ( { userId, eventId } : { userId : string, eventId : string } ) => {
@@ -55,6 +56,46 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     maybeCount: counts.maybeCount,
     notGoingCount: counts.notGoingCount,
   }
+
+  const rsvpRows = await prisma.eventRsvp.findMany( {
+    where: {
+      eventId
+    },
+    orderBy: {
+      respondedAt: 'desc'
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      status: true,
+      respondedAt: true
+    }
+  } )
+
+  const rsvps = rsvpRows.map( ( r ) => (
+    <TableRow
+      key={ r.id }
+    >
+      <TableCell>
+        { r.name }
+      </TableCell>
+      <TableCell>
+        { r.email }
+      </TableCell>
+      <TableCell>
+        <Badge
+          variant={ r.status === 'going' ? 'default' : r.status === 'maybe' ? 'secondary' : 'outline' }
+          className={ 'capitalize' }
+        >
+          { r.status === 'not_going' ? 'Not going' : r.status }
+        </Badge>
+      </TableCell>
+      <TableCell>
+        { r.respondedAt ? new Date( r.respondedAt ).toLocaleDateString() : 'N/A' }
+      </TableCell>
+    </TableRow>
+  ) )
 
   const createInviteActionForEvent = createInviteLinkAction.bind(
     null,
@@ -172,6 +213,39 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
               Generate link
             </Button>
           </form>
+        </CardContent>
+      </Card>
+
+      {/* attendees */}
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            Attendees
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          { 
+            rsvps.length > 0 ? 
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Updated</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                { rsvps }
+              </TableBody>
+            </Table>
+            :
+            <p
+              className={ 'text-muted-foreground text-sm' }
+            >
+              No attendees yet
+            </p>
+          }
         </CardContent>
       </Card>
     </div>
