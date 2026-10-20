@@ -72,6 +72,14 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     }
   } )
 
+  const rsvps = rsvpRows.map( ( r ) => (
+    <div
+      key={ r.id }
+    >
+      { r.id }
+    </div>
+  ) )
+
   const createInviteActionForEvent = createInviteLinkAction.bind(
     null,
     event.id
@@ -199,7 +207,11 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
           </CardTitle>
         </CardHeader>
         <CardContent>
-          { rsvps }
+          { 
+            rsvps.length > 0 ? 
+            rsvps :
+            <p>No attendees yet</p>
+          }
         </CardContent>
       </Card>
     </div>
