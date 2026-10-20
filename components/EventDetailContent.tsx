@@ -56,7 +56,21 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     notGoingCount: counts.notGoingCount,
   }
 
-  const rsvpRows = await prisma.eventRsvp.findMany( {} )
+  const rsvpRows = await prisma.eventRsvp.findMany( {
+    where: {
+      eventId
+    },
+    orderBy: {
+      respondedAt: 'desc'
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      status: true,
+      respondedAt: true
+    }
+  } )
 
   const createInviteActionForEvent = createInviteLinkAction.bind(
     null,
