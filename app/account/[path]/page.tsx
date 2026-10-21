@@ -1,4 +1,9 @@
 import { AccountView } from '@neondatabase/auth/react'
+import { accountViewPaths } from '@neondatabase/auth/react/ui/server'
+
+export const generateStaticParams = () => {
+  return Object.values( accountViewPaths ).map( ( path ) => ( { path } ) )
+}
 
 const AccountPage = async ( { params } : { params : Promise<{ path: string }> } )  => {
   const { path } = await params
