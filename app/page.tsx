@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 const Home = () => {
   return (
@@ -57,6 +58,58 @@ const Home = () => {
             </Link>
           </Button>
         </div>
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-3">
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              Create events
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p
+              className={ 'text-muted-foreground' }
+            >
+              Set title, date and details in seconds
+            </p>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              Share invite links
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p
+              className={ 'text-muted-foreground' }
+            >
+              Generate unique event tokens for each event
+            </p>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              Track attendance
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p
+              className={ 'text-muted-foreground' }
+            >
+              See attendee lists and response totals at a glance.
+            </p>
+            <p
+              className={ 'text-muted-foreground' }
+            >
+              Response statuses are always up to date
+            </p>
+          </CardContent>
+        </Card>
       </section>
     </div>
   );
