@@ -1,6 +1,12 @@
-const AccountPage = async () => {
+import { AccountView } from '@neondatabase/auth/react'
+
+const AccountPage = async ( { params } : { params : Promise<{ path: string }> } )  => {
   return (
-    <div>AccountPage</div>
+    <main
+      className={ 'container p-4 md:p-6' }
+    >
+      <AccountView />
+    </main>
   )
 }
 
