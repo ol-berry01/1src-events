@@ -7,7 +7,7 @@ const DashboardPage = async () => {
   const session = await getSession()
 
   if ( ! session.data ) {
-    redirect( '/sign-in')
+    redirect( '/auth/sign-in')
   }
 
   return (
