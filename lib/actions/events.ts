@@ -56,6 +56,10 @@ const createEventAction = async ( formData: FormData ) => {
   const userId = session?.data?.user?.id
   const input = parseCreateEvent( formData )
 
+  if ( ! userId ) {
+    throw new Error( 'You must be signed in' )
+  }
+
   try {
     const created = await prisma.event.create( {
       data: {
