@@ -1,6 +1,6 @@
 'use client'
 
-import createEventAction from '@/lib/actions/events'
+import { createEventAction } from '@/lib/actions/events'
 
 import { useForm } from 'react-hook-form'
 import Link from 'next/link'
