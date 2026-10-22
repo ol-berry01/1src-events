@@ -174,24 +174,6 @@ const submitOrUpdateRsvpAction = async (
   } )
 
   redirect( `/invite/${ token }?submitted=1` )
-
-  // if ( existing ) {
-  //   await prisma.eventInvite.update( {
-  //     where: {
-  //       id: existing.id
-  //     },
-  //     data: {
-  //       token
-  //     }
-  //   } )
-  // } else {
-  //   await prisma.eventInvite.create( {
-  //     data: {
-  //       eventId,
-  //       token
-  //     }
-  //   } )
-  // }
 }
 
 export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction }
