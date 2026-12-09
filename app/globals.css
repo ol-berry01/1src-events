@@ -6,8 +6,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-background: #111111; /* Deep navy blue background */
-  --color-text: #efefef; /* Light text colour */
+  --color-background: #111111; /* Deep charcoal background */
+  --color-text: #efefef; /* Off white colour colour */
   --color-primary: #b1e831; /* Club green */
   --color-secondary: #06b6d4; /* Cyan accent (used in code highlights and icons) */
   --color-foreground: #f1f5f9; /* Light text color */
