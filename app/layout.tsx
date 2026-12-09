@@ -5,6 +5,7 @@ import './globals.css'
 import { NeonAuthUIProvider, UserButton } from '@neondatabase/auth/react'
 import { authClient } from '@/lib/auth/client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 
 const geistSans = Geist({
@@ -37,16 +38,21 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
           defaultTheme={ 'dark' }
         >
           <header
-            className={ 'bg-[var(--surface)]/90 border-b border-[var(--border)] backdrop-blur' }
+            className={ 'border-b !border-primary backdrop-blur' }
           >
             <div
-              className={ 'w-full h-16 max-w-7xl mx-auto px-4 flex justify-between items-center' }
+              className={ 'w-full h-24 max-w-7xl mx-auto px-4 flex justify-between items-center' }
             >
               <Link
                 href={ '/' }
                 className={ 'text-sm font-semibold tracking-wide' }
               >
-                Event Planner
+                <Image 
+                  src={ '/logo.jpg' }
+                  alt={ 'One Stride Run Club - Events'}
+                  width={ 96 }
+                  height={ 96 }
+                />
               </Link>
 
               <nav
@@ -54,7 +60,7 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
               >
                 <Link
                   href={ '/dashboard' }
-                  className={ 'text-[var(--muted-foreground)] text-sm' }
+                  className={ 'text-primary text-sm font-semibold tracking-wide' }
                 >
                   Dashboard
                 </Link>
