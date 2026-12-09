@@ -13,17 +13,17 @@ const Home = () => {
         <Badge 
           className={ 'w-fit' }
         >
-          Next.js 16 + Neon Auth + Neon Postgres
+          1SRC Events Planner
         </Badge>
         <h1 
           className={ 'text-4xl font-semibold tracking-light' }
         >
-          Plan events and track RSVPs rapidly
+          Welcome to One Stride Run Club
         </h1>
         <p 
           className={ 'text-muted-foreground max-w-2xl' }
         >
-          Create events, share unique invite links and watch attendees RSVP status update in real-time.
+          See upcoming events, RSVP to them and track your attendance over the year.
         </p>
         <div 
           className={ 'flex flex-wrap gap-3' }
