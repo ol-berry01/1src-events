@@ -13,17 +13,17 @@ const Home = () => {
         <Badge 
           className={ 'w-fit' }
         >
-          Next.js 16 + Neon Auth + Neon Postgres
+          1SRC Events Planner
         </Badge>
         <h1 
           className={ 'text-4xl font-semibold tracking-light' }
         >
-          Plan events and track RSVPs rapidly
+          Welcome to One Stride Run Club
         </h1>
         <p 
           className={ 'text-muted-foreground max-w-2xl' }
         >
-          Create events, share unique invite links and watch attendees RSVP status update in real-time.
+          See upcoming events, RSVP to them and track your attendance over the year.
         </p>
         <div 
           className={ 'flex flex-wrap gap-3' }
@@ -64,14 +64,14 @@ const Home = () => {
         <Card>
           <CardHeader>
             <CardTitle>
-              Create events
+              RSVP to events
             </CardTitle>
           </CardHeader>
           <CardContent>
             <p
               className={ 'text-muted-foreground' }
             >
-              Set title, date and details in seconds
+              Quickly and easily respond to club event invitations
             </p>
           </CardContent>
         </Card>
@@ -86,7 +86,7 @@ const Home = () => {
             <p
               className={ 'text-muted-foreground' }
             >
-              Generate unique event tokens for each event
+              Share event details with friends
             </p>
           </CardContent>
         </Card>
@@ -101,12 +101,12 @@ const Home = () => {
             <p
               className={ 'text-muted-foreground' }
             >
-              See attendee lists and response totals at a glance.
+              See yourattendance at events through out the year
             </p>
             <p
               className={ 'text-muted-foreground' }
             >
-              Response statuses are always up to date
+              Responses are confirmed at each event
             </p>
           </CardContent>
         </Card>
