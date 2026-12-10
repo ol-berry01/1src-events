@@ -1,0 +1,45 @@
+import { UserButton } from '@neondatabase/auth/react'
+
+import Image from 'next/image'
+import Link from 'next/link'
+
+const Header = () => {
+  return (
+    <header
+      className={ 'bg-[var(--surface)]/90 border-b !border-primary backdrop-blur' }
+    >
+      <div
+        className={ 'w-full h-24 max-w-7xl mx-auto px-4 flex justify-between items-center' }
+      >
+        <Link
+          href={ '/' }
+          className={ 'text-sm font-semibold tracking-wide' }
+        >
+          <Image 
+            src={ '/club-logo.jpg' }
+            alt={ 'One Stride Run Club' }
+            width={ 96 }
+            height={ 96 }
+          />
+        </Link>
+
+        <nav
+          className={ 'flex items-center gap-4'}
+        >
+          <Link
+            href={ '/dashboard' }
+            className={ 'text-primary text-sm' }
+          >
+            Dashboard
+          </Link>
+
+          <UserButton
+            size={ 'icon' }
+          />
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+export default Header

@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 
-import { NeonAuthUIProvider, UserButton } from '@neondatabase/auth/react'
+import { NeonAuthUIProvider } from '@neondatabase/auth/react'
 import { authClient } from '@/lib/auth/client'
 
-import Link from 'next/link'
+import Header from '@/components/Header'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -30,41 +30,13 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
       suppressHydrationWarning
     >
       <body 
-        className={ 'bg-[var(--background)] text-[var(--foreground)] min-h-full flex flex-col' }
+        className={ 'bg-background text-foreground min-h-full flex flex-col' }
       >
         <NeonAuthUIProvider
           authClient={ authClient }
           defaultTheme={ 'dark' }
         >
-          <header
-            className={ 'bg-[var(--surface)]/90 border-b border-[var(--border)] backdrop-blur' }
-          >
-            <div
-              className={ 'w-full h-16 max-w-7xl mx-auto px-4 flex justify-between items-center' }
-            >
-              <Link
-                href={ '/' }
-                className={ 'text-sm font-semibold tracking-wide' }
-              >
-                Event Planner
-              </Link>
-
-              <nav
-                className={ 'flex items-center gap-4'}
-              >
-                <Link
-                  href={ '/dashboard' }
-                  className={ 'text-[var(--muted-foreground)] text-sm' }
-                >
-                  Dashboard
-                </Link>
-
-                <UserButton
-                  size={ 'icon' }
-                />
-              </nav>
-            </div>
-          </header>
+          <Header />
 
           <main
             className={ 'w-full max-w-7xl mx-auto px-4 py-8 flex flex-1 flex-col' }
