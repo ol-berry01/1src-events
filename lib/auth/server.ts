@@ -11,6 +11,10 @@ const getSession = () => {
   return auth.getSession()
 }
 
-const isAdmin = async () => {}
+const isAdmin = async () => {
+  const session = await getSession()
+
+  return session?.data?.user?.role === 'admin'
+}
 
 export { auth, getSession, isAdmin }
