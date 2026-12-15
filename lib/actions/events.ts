@@ -1,7 +1,8 @@
 'use server'
 
 import { redirect } from 'next/navigation'
-import { getSession } from '../auth/server'
+
+import { getSession, isAdmin } from '../auth/server'
 import { prisma } from '../prisma'
 import { RsvpStatus } from '@/app/generated/prisma/enums'
 
@@ -56,8 +57,8 @@ const createEventAction = async ( formData: FormData ) => {
   const userId = session?.data?.user?.id
   const input = parseCreateEvent( formData )
 
-  if ( ! userId ) {
-    throw new Error( 'You must be signed in' )
+  if ( ! userId || ! await isAdmin() ) {
+    throw new Error( 'You must be an admin to create events' )
   }
 
   try {
