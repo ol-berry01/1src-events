@@ -1,9 +1,14 @@
 import { UserButton } from '@neondatabase/auth/react'
 
+import { getSession } from '@/lib/auth/server'
+
 import Image from 'next/image'
 import Link from 'next/link'
 
-const Header = () => {
+const Header = async () => {
+  const session = await getSession()
+  const user = session?.data?.user.id
+
   return (
     <header
       className={ 'bg-[var(--surface)]/90 border-b !border-primary backdrop-blur' }
@@ -26,12 +31,14 @@ const Header = () => {
         <nav
           className={ 'flex items-center gap-4'}
         >
-          <Link
-            href={ '/dashboard' }
-            className={ 'text-primary text-sm' }
-          >
-            Dashboard
-          </Link>
+          { user && (
+            <Link
+              href={ '/dashboard' }
+              className={ 'text-primary text-sm' }
+            >
+              Dashboard
+            </Link>
+          ) }
 
           <UserButton
             size={ 'icon' }
