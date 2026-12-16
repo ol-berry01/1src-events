@@ -64,10 +64,10 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
         <div>
           <h1
             className={ 'text-2xl font-semibold tracking-tight' }
-          >Your events</h1>
+          >One Stride events</h1>
           <p
             className={ 'text-[var(--muted-foreground)] text-sm'}
-          >Track attendee responses and manage invite links</p>
+          >View our upcoming events and RSVP to them</p>
         </div>
 
         { await isAdmin() && (
