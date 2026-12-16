@@ -103,7 +103,7 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
           { events.map( ( event, index ) => (
             <Card
               key={ event.id }
-              className={ 'flex flex-col gap-2 first-of-type:border first-of-type:!border-primary' }
+              className={ 'relative flex flex-col gap-2 first-of-type:border first-of-type:!border-primary' }
             >
               <CardHeader
                 className={ 'space-y-2' }
@@ -157,7 +157,7 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
                 <Button
                   asChild
                   size={ 'sm' }
-                  className={ 'w-fit' }
+                  className={ 'w-fit before:content-[""] before:absolute before:inset-0' }
                 >
                   <Link
                     href={ `/events/${ event.id }` }
