@@ -183,11 +183,11 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
         >
           Maybe { event.maybeCount }
         </Badge>
-        <Badge 
+        {/* <Badge 
           variant={ 'secondary' }
         >
           Not going { event.notGoingCount }
-        </Badge>
+        </Badge> */}
       </div>
 
       <Card>
