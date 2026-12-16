@@ -8,7 +8,7 @@ import { notFound } from 'next/navigation'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
-import { Form } from './ui/form'
+import EventQRCode from '@/components/EventQRCode'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import Link from 'next/link'
 
@@ -205,24 +205,27 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
                   <div
                     className={ 'bg-[var(--surface)] p-2 border border-[var(--border)] rounded-md text-sm' }
                   >
-                    { inviteUrl }
+                    <EventQRCode 
+                      url={ inviteUrl}
+                    />
                   </div>
                 ) : 
-                <p
-                  className={ 'text-[var(--muted-foreground)] text-sm' }>
-                  No invite link generated
-                </p>
+                <>
+                  <p
+                    className={ 'text-[var(--muted-foreground)] text-sm' }>
+                    No invite link generated
+                  </p>
+                  <form 
+                    action={ createInviteActionForEvent }
+                  >
+                    <Button
+                      type={ 'submit' }
+                    >
+                      Generate link
+                    </Button>
+                  </form>
+                </>
               }
-
-              <form 
-                action={ createInviteActionForEvent }
-              >
-                <Button
-                  type={ 'submit' }
-                >
-                  Generate link
-                </Button>
-              </form>
             </CardContent>
           </Card>
 
