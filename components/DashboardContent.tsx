@@ -153,6 +153,18 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
                     ''
                   }
                 </p>
+
+                <Button
+                  asChild
+                  size={ 'sm' }
+                  className={ 'w-fit' }
+                >
+                  <Link
+                    href={ `/events/${ event.id }` }
+                  >
+                    View event
+                  </Link>
+                </Button>
               </CardHeader>
             </Card>
           ) )}
