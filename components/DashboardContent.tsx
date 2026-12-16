@@ -28,7 +28,7 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
       ownerUserId: userId
     },
     orderBy: {
-      createdAt: 'desc'
+      eventDate: 'asc'
     },
     select: {
       id: true,
