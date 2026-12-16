@@ -97,10 +97,10 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
         : <div
             className={ 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3' }
           >
-          { events.map( ( event ) => (
+          { events.map( ( event, index ) => (
             <Card
               key={ event.id }
-              className={ 'flex flex-col gap-2' }
+              className={ 'flex flex-col gap-2 first-of-type:border first-of-type:!border-primary' }
             >
               <CardHeader
                 className={ 'space-y-2' }
@@ -113,17 +113,15 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
                   >
                     { event.title }
                   </CardTitle>
-                  
-                  <Button
-                    size={ 'sm' }
-                    asChild
-                  >
-                    <Link
-                      href={ `/events/${ event.id }` }
+
+                  { index === 0 &&(
+                    <Badge
+                      variant={ 'outline' }
+                      className={ 'bg-primary text-background !border-primary' }
                     >
-                      Open event
-                    </Link>
-                  </Button>
+                      Next event
+                    </Badge>
+                  ) }
                 </div>
 
                 <div
