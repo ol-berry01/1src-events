@@ -62,23 +62,19 @@ const createEventAction = async ( formData: FormData ) => {
   if ( ! userId || ! await isAdmin() ) {
     throw new Error( 'You must be an admin to create events' )
   }
+  
+  const created = await prisma.event.create( {
+    data: {
+      ownerUserId: userId,
+      title: input.title,
+      description: input.description,
+      location: input.location,
+      postRunVenue: input.postRunVenue,
+      eventDate: input.eventDate ? new Date( input.eventDate ) : null
+    }
+  } )
 
-  try {
-    const created = await prisma.event.create( {
-      data: {
-        ownerUserId: userId,
-        title: input.title,
-        description: input.description,
-        location: input.location,
-        postRunVenue: input.postRunVenue,
-        eventDate: input.eventDate ? new Date( input.eventDate ) : null
-      }
-    } )
-
-    redirect( `/events/${ created.id }` )
-  } catch ( error ) {
-    console.error( error )
-  }
+  redirect( `/events/${ created.id }` )
 
 }
 
