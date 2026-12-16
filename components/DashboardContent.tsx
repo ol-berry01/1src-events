@@ -23,9 +23,16 @@ export const countByStatus = ( rsvps : { status: PrismaRsvpStatus }[] ) => {
 }
 
 const DashboardContent = async ( { userId } : { userId: string } ) => {
-  const rows = await prisma.event.findMany( {
+  const startOfToday = new Date()
+  startOfToday.setHours(0, 0, 0, 0)
+
+    const rows = await prisma.event.findMany( {
     where: {
-      ownerUserId: userId
+      ownerUserId: userId,
+      OR: [
+        { eventDate: null },
+        { eventDate: { gte: startOfToday } }
+      ] 
     },
     orderBy: {
       eventDate: 'asc'
