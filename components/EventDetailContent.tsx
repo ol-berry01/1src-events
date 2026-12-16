@@ -1,9 +1,8 @@
 import { prisma } from '@/lib/prisma'
-// import { useForm } from 'react-hook-form'
 import { countByStatus } from './DashboardContent'
 
 import { createInviteLinkAction } from '@/lib/actions/events'
-import { getSession, isAdmin } from '@/lib/auth/server'
+import { isAdmin } from '@/lib/auth/server'
 
 import { notFound } from 'next/navigation'
 import { Button } from './ui/button'
