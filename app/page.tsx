@@ -1,10 +1,15 @@
 import Link from 'next/link'
 
+import { getSession } from '@/lib/auth/server'
+
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
-const Home = () => {
+const Home = async () => {
+  const session = await getSession()
+  const user = session?.data?.user.id
+
   return (
     <div 
       className={ 'flex flex-1 flex-col gap-8' }
