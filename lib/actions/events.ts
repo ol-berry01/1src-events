@@ -70,6 +70,7 @@ const createEventAction = async ( formData: FormData ) => {
         title: input.title,
         description: input.description,
         location: input.location,
+        postRunVenue: input.postRunVenue,
         eventDate: input.eventDate ? new Date( input.eventDate ) : null
       }
     } )
