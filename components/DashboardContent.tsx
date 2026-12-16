@@ -1,6 +1,8 @@
 import { prisma } from '@/lib/prisma'
 import type { RsvpStatus as PrismaRsvpStatus } from '@/app/generated/prisma/client'
 
+import { isAdmin } from '@/lib/auth/server'
+
 import Link from 'next/link'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
@@ -68,15 +70,17 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
           >Track attendee responses and manage invite links</p>
         </div>
 
-        <Button
-          asChild
-        >
-          <Link
-            href={ '/events/new' }
+        { await isAdmin() && (
+          <Button
+            asChild
           >
-            Create event
-          </Link>
-        </Button>
+            <Link
+              href={ '/events/new' }
+            >
+              Create event
+            </Link>
+          </Button>
+        ) }
       </div>
 
       {/* events list */}
