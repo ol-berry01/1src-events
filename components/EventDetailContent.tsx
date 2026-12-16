@@ -25,6 +25,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
       title: true,
       description: true,
       location: true,
+      postRunVenue: true,
       eventDate: true,
       invite: {
         select: {
@@ -50,6 +51,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     title: row.title,
     description: row.description,
     location: row.location,
+    postRunVenue: row.postRunVenue,
     eventDate: row.eventDate ? row.eventDate.toISOString() : null,
     inviteToken: row.invite[0]?.token ?? null,
     goingCount: counts.goingCount,
@@ -137,7 +139,16 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
             }
           </p>
 
-          
+          {/* event - post run venue */}
+          { 
+            event.postRunVenue ? 
+            <p
+              className={ 'text-[var(--muted-foreground)] max-w-2xl text-sm' }
+            >
+              { event.postRunVenue }
+            </p> : 
+            '' 
+          }
 
           {/* event - description */}
           { 
@@ -168,15 +179,15 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
           Going { event.goingCount }
         </Badge>
         <Badge 
-          variant={ 'secondary' }
+          variant={ 'outline' }
         >
           Maybe { event.maybeCount }
         </Badge>
-        <Badge 
+        {/* <Badge 
           variant={ 'secondary' }
         >
           Not going { event.notGoingCount }
-        </Badge>
+        </Badge> */}
       </div>
 
       <Card>
