@@ -1,3 +1,5 @@
+'use client'
+
 import { useQRCode } from 'next-qrcode'
 
 const EventQRCode = ( { url } : { url : string } ) => {
@@ -7,10 +9,10 @@ const EventQRCode = ( { url } : { url : string } ) => {
     <SVG 
       text={ url }
       options={ {
-        width: 360,
+        width: 319,
         color: {
-          dark: '#111111',
-          light: '#b1e831'
+          dark: '#b1e831',
+          light: '#171717'
         }
       } }
     />
