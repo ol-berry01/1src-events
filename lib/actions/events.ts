@@ -10,6 +10,7 @@ const parseCreateEvent = ( formData: FormData ) => {
   const title = String( formData.get( 'title' ) ??  '' ).trim()
   const description = String( formData.get( 'description' ) ?? '' ).trim()
   const location = String( formData.get( 'location' ) ?? '' ).trim()
+  const postRunVenue = String( formData.get( 'postRunVenue' ) ?? '' ).trim()
   const eventDate = String( formData.get( 'date' ) ?? '' ).trim()
   if ( title.length < 3 || title.length > 120 ) {
     throw new Error( 'Title must be between 3 and 120 characters' )
@@ -19,6 +20,7 @@ const parseCreateEvent = ( formData: FormData ) => {
     title,
     description: description.length ? description.slice( 0, 2000 ) : null,
     location: location.length ? location.slice( 0, 200 ) : null,
+    postRunVenue: postRunVenue.length ? postRunVenue.slice( 0, 200 ) : null,
     eventDate: eventDate.length ? eventDate : null
   }
 }
