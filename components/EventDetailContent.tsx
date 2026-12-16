@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { countByStatus } from './DashboardContent'
 
 import { createInviteLinkAction } from '@/lib/actions/events'
+import { getSession, isAdmin } from '@/lib/auth/server'
 
 import { notFound } from 'next/navigation'
 import { Button } from './ui/button'
@@ -13,8 +14,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 import Link from 'next/link'
 
 const EventDetailContent = async ( { userId, eventId } : { userId : string, eventId : string } ) => {
-  // const form = useForm()
-
   const row = await prisma.event.findFirst( {
     where: {
       id: eventId
@@ -184,75 +183,80 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
         </Badge>
       </div>
 
-      <Card>
-        <CardHeader>Invite link</CardHeader>
-        <CardContent
-          className={ 'space-y-4' }
-        >
-          <p
-            className={ 'text-[var(--muted-foreground)] text-sm' }
-          >
-            Share this link with guests so they can RSVP without creating an account
-          </p>
-
-          { inviteUrl ? 
-            (
-              <div
-                className={ 'bg-[var(--surface)] p-2 border border-[var(--border)] rounded-md text-sm' }
+      { await isAdmin() && (
+        <>
+          {/* event - invite link */}
+          <Card>
+            <CardHeader>Invite link</CardHeader>
+            <CardContent
+              className={ 'space-y-4' }
+            >
+              <p
+                className={ 'text-[var(--muted-foreground)] text-sm' }
               >
-                { inviteUrl }
-              </div>
-            ) : 
-            <p
-              className={ 'text-[var(--muted-foreground)] text-sm' }>
-              No invite link generated
-            </p>
-          }
+                Share this link with guests so they can RSVP without creating an account
+              </p>
 
-          <form 
-            action={ createInviteActionForEvent }
-          >
-            <Button
-              type={ 'submit' }
-            >
-              Generate link
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+              { inviteUrl ? 
+                (
+                  <div
+                    className={ 'bg-[var(--surface)] p-2 border border-[var(--border)] rounded-md text-sm' }
+                  >
+                    { inviteUrl }
+                  </div>
+                ) : 
+                <p
+                  className={ 'text-[var(--muted-foreground)] text-sm' }>
+                  No invite link generated
+                </p>
+              }
 
-      {/* attendees */}
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            Attendees
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          { 
-            rsvps.length > 0 ? 
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Updated</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                { rsvps }
-              </TableBody>
-            </Table>
-            :
-            <p
-              className={ 'text-muted-foreground text-sm' }
-            >
-              No attendees yet
-            </p>
-          }
-        </CardContent>
-      </Card>
+              <form 
+                action={ createInviteActionForEvent }
+              >
+                <Button
+                  type={ 'submit' }
+                >
+                  Generate link
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+
+          {/* event - attendees */}
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                Attendees
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              { 
+                rsvps.length > 0 ? 
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Name</TableHead>
+                      <TableHead>Email</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Updated</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    { rsvps }
+                  </TableBody>
+                </Table>
+                :
+                <p
+                  className={ 'text-muted-foreground text-sm' }
+                >
+                  No attendees yet
+                </p>
+              }
+            </CardContent>
+          </Card>
+        </>
+      ) }
     </div>
   )
 }
