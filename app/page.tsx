@@ -33,25 +33,30 @@ const Home = async () => {
         <div 
           className={ 'flex flex-wrap gap-3' }
         >
-          <Button
-            asChild
-          >
-            <Link
-              href={ '/auth/sign-up' }
+
+        { 
+          ! user ? 
+          <>
+            <Button
+              asChild
             >
-              Create account
-            </Link>
-          </Button>
-          <Button
-            asChild
-            variant={ 'outline' }
-          >
-            <Link
-              href={ '/auth/sign-in' }
+              <Link
+                href={ '/auth/sign-up' }
+              >
+                Create account
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant={ 'outline' }
             >
-              Sign in
-            </Link>
-          </Button>
+              <Link
+                href={ '/auth/sign-in' }
+              >
+                Sign in
+              </Link>
+            </Button>
+          </> : 
           <Button
             asChild
             variant={ 'ghost' }
@@ -61,7 +66,8 @@ const Home = async () => {
             >
               Open dashboard
             </Link>
-          </Button>
+          </Button> 
+        }
         </div>
       </section>
 
