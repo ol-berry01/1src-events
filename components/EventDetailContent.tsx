@@ -139,7 +139,16 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
             }
           </p>
 
-          
+          {/* event - post run venue */}
+          { 
+            event.postRunVenue ? 
+            <p
+              className={ 'text-[var(--muted-foreground)] max-w-2xl text-sm' }
+            >
+              { event.postRunVenue }
+            </p> : 
+            '' 
+          }
 
           {/* event - description */}
           { 
