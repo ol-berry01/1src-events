@@ -85,6 +85,25 @@ const NewEventPage = () => {
                 ) }
               />
 
+              {/* form - post run venue */}
+              <FormField
+                control={ form.control }
+                name={ 'postRunVenue' }
+                render={ ({ field }) => (
+                  <FormItem>
+                    <FormLabel>Post Run Venue</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={ 'Where are people meeting after?' }
+                        required
+                        { ...field }
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                ) }
+              />
+
               {/* form - date */}
               <FormField
                 control={ form.control }
