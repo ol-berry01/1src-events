@@ -17,8 +17,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
 
   const row = await prisma.event.findFirst( {
     where: {
-      id: eventId,
-      ownerUserId: userId
+      id: eventId
     },
     select: {
       id: true,
