@@ -30,6 +30,7 @@ const NewEventPage = () => {
             >
             <form
               action={ createEventAction }
+              className={ 'flex flex-col gap-4' }
             >
               {/* form - title */}
               <FormField
