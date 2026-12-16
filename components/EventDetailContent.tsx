@@ -186,14 +186,18 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
         <>
           {/* event - invite link */}
           <Card>
-            <CardHeader>Invite link</CardHeader>
+            <CardHeader
+              className={ 'text-primary text-lg font-semibold' }
+            >
+              Attended link
+            </CardHeader>
             <CardContent
               className={ 'space-y-4' }
             >
               <p
                 className={ 'text-[var(--muted-foreground)] text-sm' }
               >
-                Share this link with guests so they can RSVP without creating an account
+                Have members scan the generated QR code to show they&apos;ve attended the event
               </p>
 
               { inviteUrl ? 
