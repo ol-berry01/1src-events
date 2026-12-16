@@ -107,6 +107,36 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     <div
       className={ 'flex flex-col gap-6'}
     >
+      <div 
+        className={ 'text-xs flex items-center justify-between' }
+      >
+        <div 
+          className={ 'flex flex-wrap gap-2' }
+        >
+          <Badge>
+            Going { event.goingCount }
+          </Badge>
+          
+          <Badge 
+            variant={ 'outline' }
+          >
+            Maybe { event.maybeCount }
+          </Badge>
+        </div>
+        
+        <Button
+          variant={ 'outline' }
+          asChild
+        >
+          <Link
+            href={ '/dashboard' }
+          >
+            Back to dashboard
+          </Link>
+        </Button>
+      </div>
+
+
       <div
         className={ 'flex flex-wrap justify-between items-start gap-4' }
       >
@@ -156,30 +186,6 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
             null
           }
         </div>
-
-        <Button
-          variant={ 'outline' }
-          asChild
-        >
-          <Link
-            href={ '/dashboard' }
-          >
-            Back to dashboard
-          </Link>
-        </Button>
-      </div>
-
-      <div 
-        className={ 'text-xs flex flex-wrap gap-2' }
-      >
-        <Badge>
-          Going { event.goingCount }
-        </Badge>
-        <Badge 
-          variant={ 'outline' }
-        >
-          Maybe { event.maybeCount }
-        </Badge>
       </div>
 
       { await isAdmin() && (
