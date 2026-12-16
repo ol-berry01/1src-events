@@ -28,10 +28,7 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
 
     const rows = await prisma.event.findMany( {
       where: {
-        eventDate: { gte: startOfToday },
-        OR: [
-          { eventDate: null }
-        ]
+        eventDate: { gte: startOfToday }
       },
       orderBy: {
         eventDate: 'asc'
