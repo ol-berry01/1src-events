@@ -27,28 +27,27 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
   startOfToday.setHours(0, 0, 0, 0)
 
     const rows = await prisma.event.findMany( {
-    where: {
-      ownerUserId: userId,
-      OR: [
-        { eventDate: null },
-        { eventDate: { gte: startOfToday } }
-      ] 
-    },
-    orderBy: {
-      eventDate: 'asc'
-    },
-    select: {
-      id: true,
-      title: true,
-      eventDate: true,
-      location: true,
-      rsvps: {
-        select: {
-          status: true
+      where: {
+        eventDate: { gte: startOfToday },
+        OR: [
+          { eventDate: null }
+        ]
+      },
+      orderBy: {
+        eventDate: 'asc'
+      },
+      select: {
+        id: true,
+        title: true,
+        eventDate: true,
+        location: true,
+        rsvps: {
+          select: {
+            status: true
+          }
         }
       }
-    }
-  } )
+    } )
 
   const events = rows.map( ( event ) => ( 
     {
