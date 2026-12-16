@@ -179,7 +179,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
           Going { event.goingCount }
         </Badge>
         <Badge 
-          variant={ 'secondary' }
+          variant={ 'outline' }
         >
           Maybe { event.maybeCount }
         </Badge>

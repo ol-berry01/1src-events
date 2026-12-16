@@ -133,7 +133,7 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
                     Going { event.goingCount }
                   </Badge>
                   <Badge 
-                    variant={ 'secondary' }
+                    variant={ 'outline' }
                   >
                     Maybe { event.maybeCount }
                   </Badge>
