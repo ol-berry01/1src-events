@@ -25,6 +25,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
       title: true,
       description: true,
       location: true,
+      postRunVenue: true,
       eventDate: true,
       invite: {
         select: {
@@ -50,6 +51,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     title: row.title,
     description: row.description,
     location: row.location,
+    postRunVenue: row.postRunVenue,
     eventDate: row.eventDate ? row.eventDate.toISOString() : null,
     inviteToken: row.invite[0]?.token ?? null,
     goingCount: counts.goingCount,
