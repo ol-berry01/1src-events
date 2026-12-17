@@ -181,6 +181,7 @@ const submitOrUpdateRsvpAction = async (
   redirect( `/invite/${ token }?submitted=1` )
 }
 
+<<<<<<< HEAD
 const createCheckInTokenAction = async ( eventId : string ) => {
   const session = await getSession()
   const userId = session?.data?.user?.id
@@ -253,3 +254,8 @@ const checkInAction = async ( token : string ) => {
 }
 
 export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction, createCheckInTokenAction, checkInAction }
+=======
+const createCheckInTokenAction = async ( eventId : string ) => {}
+
+export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction,  }
+>>>>>>> 20034a4 (feat: register createCheckInTokenAction events server action)
