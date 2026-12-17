@@ -180,4 +180,6 @@ const submitOrUpdateRsvpAction = async (
   redirect( `/invite/${ token }?submitted=1` )
 }
 
-export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction }
+const createCheckInTokenAction = async ( eventId : string ) => {}
+
+export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction,  }
