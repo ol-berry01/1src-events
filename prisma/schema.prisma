@@ -31,12 +31,14 @@ model Event {
   location     String?
   postRunVenue String?   @map("post_run_venue")
   eventDate    DateTime? @map("event_date") @db.Timestamptz(6)
+  checkInToken String?   @unique @map("check_in_token")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
 
-  invite EventInvite[]
-  rsvps  EventRsvp[]
+  invite           EventInvite[]
+  rsvps            EventRsvp[]
+  eventAttendances EventAttendance[]
 
   @@index([ownerUserId, createdAt(sort: Desc)], map: "idx_events_owner")
   @@map("events")
