@@ -18,6 +18,11 @@ enum RsvpStatus {
   not_going
 }
 
+enum AttendanceMethod {
+  qr
+  organiser
+}
+
 model Event {
   id           String    @id @default(uuid()) @db.Uuid
   ownerUserId  String    @map("owner_user_id")
