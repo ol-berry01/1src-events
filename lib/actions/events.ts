@@ -198,6 +198,13 @@ const createCheckInTokenAction = async ( eventId : string ) => {
   revalidatePath( `/events/${ eventId }` )
 }
 
-const checkInAction = async ( token : string ) => {}
+const checkInAction = async ( token : string ) => {
+  const session = await getSession()
+  const user = session?.data?.user
+
+  if ( ! user ) {
+    throw new Error( 'Only registered users can check in' )
+  }
+}
 
 export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction,  }
