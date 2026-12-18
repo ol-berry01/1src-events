@@ -217,6 +217,19 @@ const checkInAction = async ( token : string ) => {
   if ( ! event ) {
     throw new Error( 'Event check-in link not found' )
   }
+
+  await prisma.eventAttendance.createMany( {
+    data: [ {
+      userId: user.id,
+      eventId: event.id,
+      name: user.name || user.email,
+      emailNormalized: user.email.toLowerCase(),
+      method: 'qr'
+    } ],
+    skiDuplicates: true
+  } )
+
+  revalidatePath( `/events/${ event.id }` )
 }
 
 export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction,  }
