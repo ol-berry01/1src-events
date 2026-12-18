@@ -39,7 +39,7 @@ const AttendanceTable = ( { rows } : { rows : AttendanceRankRow[] } ) => {
           rows.length >= 1 ? rows.map( ( row, index ) => (
             <TableRow
               key={ index }
-              className={ 'hover:bg-text hover:text-background hover:font-semibold' }
+              className={ 'even:bg-white/10 hover:bg-text hover:text-background hover:font-semibold' }
             >
               <TableCell
               >
