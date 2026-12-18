@@ -14,14 +14,22 @@ const AttendanceTable = ( { rows } : { rows : AttendanceRankRow[] } ) => {
   return (
     <Table>
       <TableHeader>
-        <TableRow>
-          <TableHead>
+        <TableRow
+          className={ 'bg-primary text-background font-semibold hover:bg-primary hover:text-background' }
+        >
+          <TableHead
+            className={ 'text-background md:w-[25%] font-semibold' }
+          >
             Rank
           </TableHead>
-          <TableHead>
+          <TableHead
+            className={ 'text-background md:w-[50%] font-semibold' }
+          >
             Name
           </TableHead>
-          <TableHead>
+          <TableHead
+            className={ 'text-background md:w-[25%] font-semibold' }
+          >
             Runs Attended
           </TableHead>
         </TableRow>
@@ -31,6 +39,7 @@ const AttendanceTable = ( { rows } : { rows : AttendanceRankRow[] } ) => {
           rows.length >= 1 ? rows.map( ( row, index ) => (
             <TableRow
               key={ index }
+              className={ 'hover:bg-text hover:text-background hover:font-semibold' }
             >
               <TableCell
               >
