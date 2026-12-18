@@ -203,7 +203,19 @@ const checkInAction = async ( token : string ) => {
   const user = session?.data?.user
 
   if ( ! user ) {
-    throw new Error( 'Only registered users can check in' )
+    throw new Error( 'Only registered users can check-in' )
+  }
+
+  const event = await prisma.event.findUnique( {
+    where: { 
+      checkInToken: token 
+    },
+    select: { 
+      id: true 
+    }
+  } )
+  if ( ! event ) {
+    throw new Error( 'Event check-in link not found' )
   }
 }
 
