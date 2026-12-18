@@ -37,6 +37,20 @@ const CheckInPage = async ( { params } : { params : Promise<{ token : string }> 
     </Button>
   }
 
+  const attended = await prisma.eventAttendance.findFirst( {
+    where: {
+      eventId: event.id,
+      OR: [
+        { 
+          userId: user?.id 
+        },
+        {
+          emailNormalized: user?.email?.toLowerCase()
+        }
+      ]
+    }
+  } )
+
   return (
     <div>CheckInPage</div>
   )
