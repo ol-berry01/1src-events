@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { countByStatus } from './DashboardContent'
 
-import { createInviteLinkAction } from '@/lib/actions/events'
+import { createCheckInTokenAction } from '@/lib/actions/events'
 import { isAdmin } from '@/lib/auth/server'
 
 import { notFound } from 'next/navigation'
@@ -24,11 +24,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
       location: true,
       postRunVenue: true,
       eventDate: true,
-      invite: {
-        select: {
-          token: true
-        }
-      },
+      checkInToken: true,
       rsvps: {
         select: {
           status: true
@@ -50,7 +46,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     location: row.location,
     postRunVenue: row.postRunVenue,
     eventDate: row.eventDate ? row.eventDate.toISOString() : null,
-    inviteToken: row.invite[0]?.token ?? null,
+    checkInToken: row.checkInToken,
     goingCount: counts.goingCount,
     maybeCount: counts.maybeCount,
     notGoingCount: counts.notGoingCount,
@@ -66,7 +62,6 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     select: {
       id: true,
       name: true,
-      email: true,
       status: true,
       respondedAt: true
     }
@@ -78,9 +73,6 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     >
       <TableCell>
         { r.name }
-      </TableCell>
-      <TableCell>
-        { r.email }
       </TableCell>
       <TableCell>
         <Badge
@@ -96,12 +88,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
     </TableRow>
   ) )
 
-  const createInviteActionForEvent = createInviteLinkAction.bind(
-    null,
-    event.id
-  )
-
-  const inviteUrl = event.inviteToken ? `${ process.env.NEXT_PUBLIC_APP_URL ?? '' }/invite/${ event.inviteToken }` : null
+  const checkInUrl = event.checkInToken ? `${ process.env.NEXT_PUBLIC_APP_URL ?? '' }/check-in/${ event.checkInToken }` : null
   
   return (
     <div
@@ -190,12 +177,12 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
 
       { await isAdmin() && (
         <>
-          {/* event - invite link */}
+          {/* event - check-in link */}
           <Card>
             <CardHeader
               className={ 'text-primary text-lg font-semibold' }
             >
-              Attended link
+              Create Check-in link
             </CardHeader>
             <CardContent
               className={ 'space-y-4' }
@@ -206,13 +193,13 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
                 Have members scan the generated QR code to show they&apos;ve attended the event
               </p>
 
-              { inviteUrl ? 
+              { checkInUrl ? 
                 (
                   <div
                     className={ 'bg-[var(--surface)] p-2 border border-[var(--border)] rounded-md text-sm' }
                   >
                     <EventQRCode 
-                      url={ inviteUrl}
+                      url={ checkInUrl }
                     />
                   </div>
                 ) : 
@@ -222,7 +209,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
                     No invite link generated
                   </p>
                   <form 
-                    action={ createInviteActionForEvent }
+                    action={ createCheckInTokenAction.bind( null, event.id ) }
                   >
                     <Button
                       type={ 'submit' }
@@ -249,7 +236,6 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
                   <TableHeader>
                     <TableRow>
                       <TableHead>Name</TableHead>
-                      <TableHead>Email</TableHead>
                       <TableHead>Status</TableHead>
                       <TableHead>Updated</TableHead>
                     </TableRow>
