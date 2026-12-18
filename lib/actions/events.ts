@@ -252,4 +252,4 @@ const checkInAction = async ( token : string ) => {
   revalidatePath( `/events/${ event.id }` )
 }
 
-export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction,  }
+export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction, createCheckInTokenAction, checkInAction }
