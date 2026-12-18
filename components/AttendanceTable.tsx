@@ -1,6 +1,8 @@
+import type { AttendanceRankRow } from '@/lib/actions/attendance'
+
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 
-const AttendanceTable = () => {
+const AttendanceTable = ( { rows } : { rows : AttendanceRankRow[] } ) => {
   return (
     <Table>
       <TableHeader>
