@@ -1,6 +1,7 @@
 'use server'
 
 import { redirect } from 'next/navigation'
+import { revalidatePath } from 'next/cache'
 
 import { getSession, isAdmin } from '../auth/server'
 import { prisma } from '../prisma'
@@ -180,6 +181,21 @@ const submitOrUpdateRsvpAction = async (
   redirect( `/invite/${ token }?submitted=1` )
 }
 
-const createCheckInTokenAction = async ( eventId : string ) => {}
+const createCheckInTokenAction = async ( eventId : string ) => {
+  const session = await getSession()
+  const userId = session?.data?.user?.id
+
+  await prisma.event.updateMany( {
+    where: {
+      id: eventId,
+      ownerUserId: userId
+    },
+    data: {
+      checkInToken: crypto.randomUUID().replace( /-/g, '' )
+    }
+  } )
+
+  revalidatePath( `/events/${ eventId }` )
+}
 
 export { createEventAction, createInviteLinkAction, submitOrUpdateRsvpAction,  }
