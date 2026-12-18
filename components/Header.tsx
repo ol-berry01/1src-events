@@ -1,12 +1,13 @@
 import { UserButton } from '@neondatabase/auth/react'
 
-import { getSession } from '@/lib/auth/server'
+import { getSession, isAdmin } from '@/lib/auth/server'
 
 import Image from 'next/image'
 import Link from 'next/link'
 
 const Header = async () => {
   const session = await getSession()
+  const admin = await isAdmin()
   const user = session?.data?.user.id
 
   return (
@@ -36,7 +37,16 @@ const Header = async () => {
               href={ '/dashboard' }
               className={ 'text-primary text-sm' }
             >
-              Dashboard
+              Events
+            </Link>
+          ) }
+          
+          { admin && (
+            <Link
+              href={ '/attendance' }
+              className={ 'text-primary text-sm' }
+            >
+              Leaderboard
             </Link>
           ) }
 
