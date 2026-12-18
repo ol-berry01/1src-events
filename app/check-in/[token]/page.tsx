@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { prisma } from '@/lib/prisma'
 import { getSession } from '@/lib/auth/server'
+import { checkInAction } from '@/lib/actions/events'
 
 import { Button } from '@/components/ui/button'
 
@@ -52,7 +53,42 @@ const CheckInPage = async ( { params } : { params : Promise<{ token : string }> 
   } )
 
   return (
-    <div>CheckInPage</div>
+    <div>
+      <h1 className="text-2xl font-semibold">
+        { event.title }
+      </h1>
+
+      { 
+        attended ?
+        (
+          <>
+            <p>
+              You have registered your attendance for { event.title }
+            </p>
+            <Button
+              asChild
+              >
+              <Link
+                href={ '/dashboard' }
+              >
+                Back to event dashboard
+              </Link>
+            </Button>
+          </>
+        ) : 
+        (
+          <form
+            action={ checkInAction.bind( null, token ) }
+          >
+            <Button
+              type={ 'submit' }
+            >
+              Register attendedance for { event.title }
+            </Button>
+          </form>
+        )
+      }
+    </div>
   )
 }
 
