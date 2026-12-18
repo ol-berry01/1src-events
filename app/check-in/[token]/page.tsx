@@ -18,7 +18,8 @@ const CheckInPage = async ( { params } : { params : Promise<{ token : string }> 
     },
     select: {
       id: true,
-      title: true
+      title: true,
+      eventDate: true
     }
   } )
 
@@ -53,9 +54,18 @@ const CheckInPage = async ( { params } : { params : Promise<{ token : string }> 
   } )
 
   return (
-    <div>
-      <h1 className="text-2xl font-semibold">
+    <div
+      className={ 'flex flex-col gap-4' }
+    >
+      <h1 
+        className={ 'text-2xl font-semibold flex flex-col md:flex-row md:justify-between md:items-end' }
+      >
         { event.title }
+        <span 
+          className={ 'text-primary text-base font-normal' }
+        >
+          { event.eventDate ? new Date( event.eventDate ).toLocaleDateString() : '' }
+        </span>
       </h1>
 
       { 
@@ -63,7 +73,13 @@ const CheckInPage = async ( { params } : { params : Promise<{ token : string }> 
         (
           <>
             <p>
-              You have registered your attendance for { event.title }
+              Congratulations on another great effort!
+            </p>
+            <p>
+              You recorded your attendance at our <span className={ 'text-primary font-semibold' }>{ event.title }</span> run.
+            </p>
+            <p>
+              You&apos;ve now been to <span className={ 'text-primary font-semibold' }>XX</span> run{ false ? `'s` : '' } this year.
             </p>
             <Button
               asChild
@@ -71,7 +87,7 @@ const CheckInPage = async ( { params } : { params : Promise<{ token : string }> 
               <Link
                 href={ '/dashboard' }
               >
-                Back to event dashboard
+                Event dashboard
               </Link>
             </Button>
           </>
@@ -83,7 +99,7 @@ const CheckInPage = async ( { params } : { params : Promise<{ token : string }> 
             <Button
               type={ 'submit' }
             >
-              Register attendedance for { event.title }
+              Register attendance
             </Button>
           </form>
         )
