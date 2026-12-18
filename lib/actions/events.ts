@@ -206,7 +206,14 @@ const checkInAction = async ( token : string ) => {
     throw new Error( 'Only registered users can check-in' )
   }
 
-  const event = await prisma.event.findUnique( {
+  const event = await ( prisma.event.findFirst as unknown as ( args: {
+    where: { 
+      checkInToken: string 
+    }
+    select: { 
+      id: true
+    }
+  } ) => Promise<{ id : string } | null> ) ( {
     where: { 
       checkInToken: token 
     },
@@ -218,7 +225,20 @@ const checkInAction = async ( token : string ) => {
     throw new Error( 'Event check-in link not found' )
   }
 
-  await prisma.eventAttendance.createMany( {
+  await ( prisma as typeof prisma & {
+    eventAttendance: {
+      createMany: ( args: {
+        data: Array<{
+          userId: string
+          eventId: string
+          name: string
+          emailNormalized: string
+          method: 'qr'
+        }>
+        skipDuplicates: boolean
+      } ) => Promise<unknown>
+    }
+  } ).eventAttendance.createMany( {
     data: [ {
       userId: user.id,
       eventId: event.id,
@@ -226,7 +246,7 @@ const checkInAction = async ( token : string ) => {
       emailNormalized: user.email.toLowerCase(),
       method: 'qr'
     } ],
-    skiDuplicates: true
+    skipDuplicates: true
   } )
 
   revalidatePath( `/events/${ event.id }` )
