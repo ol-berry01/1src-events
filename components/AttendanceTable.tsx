@@ -27,9 +27,33 @@ const AttendanceTable = ( { rows } : { rows : AttendanceRankRow[] } ) => {
         </TableRow>
       </TableHeader>
       <TableBody>
-        <TableRow>
-          <TableCell></TableCell>
-        </TableRow>
+        {
+          rows.length >= 1 ? rows.map( ( row, index ) => (
+            <TableRow
+              key={ index }
+            >
+              <TableCell
+              >
+                { displayedRanks[index] }
+              </TableCell>
+              <TableCell
+              >
+                { row.name }
+              </TableCell>
+              <TableCell
+              >
+                { row.total }
+              </TableCell>
+            </TableRow>
+          ) ) :
+          <TableRow>
+            <TableCell
+              colSpan={ 3 }
+            >
+              No attendances yet
+            </TableCell>
+          </TableRow>
+        }
       </TableBody>
     </Table>
   )
