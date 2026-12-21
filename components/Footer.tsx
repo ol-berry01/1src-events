@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { FaInstagram, FaWhatsapp, FaStrava } from 'react-icons/fa6'
+
 const Footer = () => {
   return (
     <footer
@@ -22,7 +24,39 @@ const Footer = () => {
         </h2>
         <p
           className={ 'text-muted-foreground text-sm uppercase' }
-        >New chapter. Same purpose</p>
+        >
+          New chapter. Same purpose
+        </p>
+
+        {/* footer - social links */}
+      <nav
+        className={ 'my-8 flex gap-12' }
+      >
+        <Link
+          href={ '#' }
+        >
+          <FaInstagram
+            size={ 24 }
+            className={ 'text-foreground-muted transition duraction-300 hover:text-primary hover:scale-104' }
+          />
+        </Link>
+        <Link
+          href={ '#' }
+          className={ 'text-foreground-muted transition duraction-300 hover:text-primary hover:scale-104' }
+        >
+          <FaWhatsapp
+            size={ 24 }
+          />
+        </Link>
+        <Link
+          href={ '#' }
+          className={ 'text-foreground-muted transition duraction-300 hover:text-primary hover:scale-104' }
+        >
+          <FaStrava
+            size={ 24 }
+          />
+        </Link>
+      </nav>
       </div>
       <div 
         className={ 'bg-primary text-background w-full' }
