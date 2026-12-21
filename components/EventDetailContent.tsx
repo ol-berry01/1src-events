@@ -114,6 +114,7 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
         <Button
           variant={ 'outline' }
           asChild
+          chevron
         >
           <Link
             href={ '/dashboard' }
