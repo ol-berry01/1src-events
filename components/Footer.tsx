@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 const Footer = () => {
@@ -6,12 +7,29 @@ const Footer = () => {
       className={ 'bg-black border-t !border-primary' }
     >
       <div
-        className={ 'w-full max-w-6xl mx-auto px-4 py-8 flex flex-1 flex-col' }
+        className={ 'w-full max-w-6xl mx-auto px-4 pt-20 pb-8 flex flex-1 flex-col items-center' }
       >
-        Footer
+        <Image 
+          src={ '/club-logo.jpg' }
+          alt={ 'One Stride Run Club' }
+          width={ 96 }
+          height={ 96 }
+        />
+        <h2 
+          className={ 'text-3xl text-text font-bold uppercase' }
+        >
+          One Stride Run Club
+        </h2>
+        <p
+          className={ 'text-muted-foreground text-sm uppercase' }
+        >New chapter. Same purpose</p>
       </div>
-      <div className="bg-primary text-background w-full">
-        <div className="w-full max-w-6xl mx-auto px-4 py-4 flex flex-1 flex-col md:flex-row justify-center md:justify-between items-center gap-2">
+      <div 
+        className={ 'bg-primary text-background w-full' }
+      >
+        <div 
+          className={ 'w-full max-w-6xl mx-auto px-4 py-4 flex flex-1 flex-col md:flex-row justify-center md:justify-between items-center gap-2' }
+        >
           <p
             className={ 'text-xs font-medium' }
           >
