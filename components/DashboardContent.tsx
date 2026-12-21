@@ -103,7 +103,7 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
           { events.map( ( event, index ) => (
             <Card
               key={ event.id }
-              className={ 'relative flex flex-col gap-2 first-of-type:border first-of-type:!border-primary' }
+              className={ 'transition-all duration-300 relative flex flex-col gap-2 first-of-type:border first-of-type:!border-primary hover:scale-104 hover:shadow-lg/25 hover:shadow-primary' }
             >
               <CardHeader
                 className={ 'space-y-2' }
