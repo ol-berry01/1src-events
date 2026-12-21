@@ -30,7 +30,7 @@ const Header = async () => {
         </Link>
 
         <nav
-          className={ 'flex items-center gap-4'}
+          className={ 'w-full ml-12 flex items-center gap-4'}
         >
           { user && (
             <Link
@@ -52,6 +52,7 @@ const Header = async () => {
 
           <UserButton
             size={ 'icon' }
+            className={ 'ml-auto' }
           />
         </nav>
       </div>
