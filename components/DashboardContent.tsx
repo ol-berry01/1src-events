@@ -8,6 +8,7 @@ import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 
+
 export const countByStatus = ( rsvps : { status: PrismaRsvpStatus }[] ) => {
   let goingCount = 0
   let maybeCount = 0
@@ -156,6 +157,7 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
 
                 <Button
                   asChild
+                  chevron
                   size={ 'sm' }
                   className={ 'mt-auto w-fit absolute bottom-4 left-4 before:content-[""] before:absolute before:inset-0' }
                 >
