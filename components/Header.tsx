@@ -12,7 +12,7 @@ const Header = async () => {
 
   return (
     <header
-      className={ 'bg-[var(--surface)]/90 border-b !border-primary backdrop-blur' }
+      className={ 'bg-[var(--surface)]/90 w-full border-b !border-primary backdrop-blur fixed' }
     >
       <div
         className={ 'w-full h-24 max-w-7xl mx-auto px-4 flex justify-between items-center' }
@@ -30,8 +30,36 @@ const Header = async () => {
         </Link>
 
         <nav
-          className={ 'w-full ml-12 flex items-center gap-4'}
+          className={ 'w-full mr-12 flex items-center justify-end gap-4'}
         >
+          <Link
+            href={ '#' }
+            className={ 'text-primary text-sm font-medium transition after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
+          >
+            About us
+          </Link>
+          
+          <Link
+            href={ '/#' }
+            className={ 'text-primary text-sm font-medium transition after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
+          >
+            FAQ
+          </Link>
+          
+          <Link
+            href={ '/#' }
+            className={ 'text-primary text-sm font-medium transition after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
+          >
+            Partners
+          </Link>
+          
+          <Link
+            href={ '/dashboard' }
+            className={ 'text-primary text-sm font-medium transition after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
+          >
+            FAQ
+          </Link>
+
           { user && (
             <Link
               href={ '/dashboard' }
@@ -50,11 +78,10 @@ const Header = async () => {
             </Link>
           ) }
 
-          <UserButton
-            size={ 'icon' }
-            className={ 'ml-auto' }
-          />
         </nav>
+        <UserButton
+          size={ 'icon' }
+        />
       </div>
     </header>
   )
