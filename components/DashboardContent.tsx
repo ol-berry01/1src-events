@@ -8,6 +8,7 @@ import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 
+
 export const countByStatus = ( rsvps : { status: PrismaRsvpStatus }[] ) => {
   let goingCount = 0
   let maybeCount = 0
@@ -103,13 +104,13 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
           { events.map( ( event, index ) => (
             <Card
               key={ event.id }
-              className={ 'relative flex flex-col gap-2 first-of-type:border first-of-type:!border-primary' }
+              className={ 'h-full aspect-[4/3] transition-all duration-300 relative flex flex-col gap-2 first-of-type:border first-of-type:!border-primary hover:scale-104 hover:shadow-lg/25 hover:shadow-primary' }
             >
               <CardHeader
-                className={ 'space-y-2' }
+                className={ 'h-full space-y-2' }
               >
                 <div
-                  className={ 'flex justify-between items-start gap-4' }
+                  className={ 'h-full flex justify-between items-start gap-4' }
                 >
                   <CardTitle
                     className={ 'text-lg font-medium'}
@@ -156,8 +157,9 @@ const DashboardContent = async ( { userId } : { userId: string } ) => {
 
                 <Button
                   asChild
+                  chevron
                   size={ 'sm' }
-                  className={ 'w-fit before:content-[""] before:absolute before:inset-0' }
+                  className={ 'mt-auto w-fit absolute bottom-4 left-4 before:content-[""] before:absolute before:inset-0' }
                 >
                   <Link
                     href={ `/events/${ event.id }` }
