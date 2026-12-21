@@ -35,7 +35,7 @@ const Header = async () => {
           { user && (
             <Link
               href={ '/dashboard' }
-              className={ 'text-primary text-sm' }
+              className={ 'text-primary text-sm font-medium transition after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
             >
               Events
             </Link>
@@ -44,7 +44,7 @@ const Header = async () => {
           { admin && (
             <Link
               href={ '/attendance' }
-              className={ 'text-primary text-sm' }
+              className={ 'text-primary text-sm font-medium after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
             >
               Leaderboard
             </Link>
