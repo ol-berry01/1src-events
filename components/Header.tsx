@@ -32,33 +32,26 @@ const Header = async () => {
         <nav
           className={ 'w-full mr-12 flex items-center justify-end gap-4'}
         >
-          <Link
+          {/* <Link
             href={ '#' }
             className={ 'text-primary text-sm font-medium transition after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
           >
             About us
-          </Link>
+          </Link> */}
           
           <Link
-            href={ '/#' }
+            href={ '#faq' }
             className={ 'text-primary text-sm font-medium transition after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
           >
             FAQ
           </Link>
           
-          <Link
+          {/* <Link
             href={ '/#' }
             className={ 'text-primary text-sm font-medium transition after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
           >
             Partners
-          </Link>
-          
-          <Link
-            href={ '/dashboard' }
-            className={ 'text-primary text-sm font-medium transition after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
-          >
-            FAQ
-          </Link>
+          </Link> */}
 
           { user && (
             <Link
