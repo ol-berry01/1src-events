@@ -40,7 +40,7 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
           <Header />
 
           <main
-            className={ 'pt-32 flex flex-1 flex-col gap-24' }
+            className={ 'pt-32 flex flex-1 flex-col gap-12 md:gap-24' }
           >
             {children}
           </main>
