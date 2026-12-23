@@ -57,7 +57,7 @@ const CheckInPage = async ( { params } : { params : Promise<{ token : string }> 
   return (
     <Container
      bgColour={ 'bg-transparent' }
-     yPadding={ 'pb-12 md:pb-24' }
+     yPadding={ 'min-h-[calc(100vh-96px)] pb-12 md:pb-24' }
     >
       <div
         className={ 'flex flex-col gap-4' }

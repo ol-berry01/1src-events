@@ -4,7 +4,7 @@ const Container = ( { children, bgColour, yPadding } : { children: React.ReactNo
 
   return (
     <section
-      className={ `w-full min-h-[calc(100vh-96px)] ${ backgroundColour} ${ vertPadding }` }
+      className={ `w-full ${ backgroundColour} ${ vertPadding }` }
     >
       <div 
         className={ `max-w-6xl mx-auto px-4` }>

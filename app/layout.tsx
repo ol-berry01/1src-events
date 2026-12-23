@@ -31,7 +31,7 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
       suppressHydrationWarning
     >
       <body 
-        className={ 'bg-background text-foreground min-h-full flex flex-col' }
+        className={ 'bg-background text-foreground flex flex-col' }
       >
         <NeonAuthUIProvider
           authClient={ authClient }
@@ -40,7 +40,7 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
           <Header />
 
           <main
-            className={ 'pt-32 flex flex-1 flex-col gap-12 md:gap-24' }
+            className={ 'min-h-[calc(100vh-96px)] pt-32 flex flex-1 flex-col gap-12 md:gap-24' }
           >
             {children}
           </main>
