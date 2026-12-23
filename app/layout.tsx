@@ -6,6 +6,7 @@ import { NeonAuthUIProvider } from '@neondatabase/auth/react'
 import { authClient } from '@/lib/auth/client'
 
 import Header from '@/components/Header'
+import Footer from '@/components/Footer'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -39,10 +40,12 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
           <Header />
 
           <main
-            className={ 'w-full max-w-6xl mx-auto px-4 py-8 relative top-24 flex flex-1 flex-col' }
+            className={ 'w-full max-w-6xl min-h-screen mx-auto px-4 py-8 relative top-24 flex flex-1 flex-col' }
           >
             {children}
           </main>
+
+          <Footer />
         </NeonAuthUIProvider>
       </body>
     </html>

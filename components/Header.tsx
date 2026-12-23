@@ -12,7 +12,7 @@ const Header = async () => {
 
   return (
     <header
-      className={ 'bg-[var(--surface)]/90 w-full border-b !border-primary backdrop-blur fixed' }
+      className={ 'bg-[var(--surface)]/90 w-full border-b !border-primary backdrop-blur fixed z-50' }
     >
       <div
         className={ 'w-full h-24 max-w-7xl mx-auto px-4 flex justify-between items-center' }
