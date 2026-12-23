@@ -72,7 +72,7 @@ const Footer = () => {
           <p
             className={ 'text-xs font-medium' }
           >
-            Made by <Link href={ 'https://littlemonsterdigital.co.uk' }>Little Monster Digital</Link>
+            Made by <Link href={ 'https://littlemonsterdigital.co.uk' } target={ '_blank' }>Little Monster Digital</Link>
           </p>
         </div>
       </div>
