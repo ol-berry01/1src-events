@@ -7,7 +7,7 @@ const faqs = [
     value: 'faq-1',
     trigger: 'How do I join a run?',
     content:
-      'Simply check our evemts page and show up at the meeting point! We recommend joining our WhatsApp group for any updates on meeting location.',
+      'Simply check our events page and show up at the meeting point! We recommend joining our WhatsApp group for any updates on meeting location.',
   },
   {
     value: 'faq-2',
@@ -33,7 +33,7 @@ const Questions = () => {
   return (
     <section
       id={ 'faq' }
-      className={ 'bg-alt text-text py-24 flex flex-col items-center' }
+      className={ 'bg-alt text-text flex flex-col items-center' }
     >
       <Badge
         className={ 'mb-2' }

@@ -4,6 +4,8 @@ import { getYearlyAttendanceRanking } from '@/lib/actions/attendance'
 import AttendanceTable from '@/components/AttendanceTable'
 import { isAdmin } from '@/lib/auth/server'
 
+import Container from '@/components/Container'
+
 
 const AttendancePage = async () => {
   const year = new Date().getFullYear()
@@ -14,19 +16,24 @@ const AttendancePage = async () => {
   }
 
   return (
-    <div
-      className={ 'w-full max-w-4xl mx-auto text-start flex flex-col items-center gap-4' }
+    <Container
+      bgColour={ 'bg-transparent' }
+      yPadding={ 'pb-12 md:pb-24' }
     >
-      <h1
-        className={ 'w-full text-2xl font-semibold' }
+      <div
+        className={ 'w-full max-w-4xl mx-auto text-start flex flex-col items-center gap-4' }
       >
-        <span className={ 'text-primary' }>{ year }</span> leaderboard
-      </h1>
+        <h1
+          className={ 'w-full text-2xl font-semibold' }
+        >
+          <span className={ 'text-primary' }>{ year }</span> leaderboard
+        </h1>
 
-      <AttendanceTable 
-        rows={ runners }
-      />
-    </div>
+        <AttendanceTable 
+          rows={ runners }
+        />
+      </div>
+    </Container>
   )
 }
 
