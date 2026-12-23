@@ -40,7 +40,7 @@ const Header = async () => {
           </Link> */}
           
           <Link
-            href={ '/#faq' }
+            href={ '#faq' }
             className={ 'text-primary text-sm font-medium transition after:content-[""] after:bg-primary after:w-0 after:h-[2px] after:duration-300 after:block hover:after:w-full' }
           >
             FAQ
