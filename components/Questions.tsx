@@ -32,6 +32,7 @@ const faqs = [
 const Questions = () => {
   return (
     <section
+      id={ 'faq' }
       className={ 'bg-alt text-text py-24 flex flex-col items-center' }
     >
       <Badge
