@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { getSession } from '@/lib/auth/server'
 
-import Accordion from '@/components/Accordion'
+import Questions from '@/components/Questions'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -125,7 +125,7 @@ const Home = async () => {
         </Card>
       </section>
 
-      <Accordion />
+      <Questions />
     </div>
   );
 }
