@@ -7,15 +7,17 @@ import Questions from '@/components/Questions'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import Container from '@/components/Container'
 
 const Home = async () => {
   const session = await getSession()
   const user = session?.data?.user.id
 
   return (
-    <div 
-      className={ 'flex flex-1 flex-col gap-8' }
-    >
+    <>
+      <Container
+        bgColour={ 'bg-transparent' }
+      >
       <section className={ 'space-y-4' }>
         <Badge 
           className={ 'w-fit' }
@@ -62,6 +64,7 @@ const Home = async () => {
           <Button
             asChild
             variant={ 'ghost' }
+            className={ 'mb-8' }
           >
             <Link
               href={ '/dashboard' }
@@ -124,9 +127,15 @@ const Home = async () => {
           </CardContent>
         </Card>
       </section>
+      </Container>
 
-      <Questions />
-    </div>
+      <Container
+        bgColour={ 'bg-alt' }
+        yPadding={ 'py-24' }
+      >
+        <Questions />
+      </Container>
+    </>
   );
 }
 
