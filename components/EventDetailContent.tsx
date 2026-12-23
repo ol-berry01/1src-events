@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
+import Container from './Container'
 import EventQRCode from '@/components/EventQRCode'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import Link from 'next/link'
@@ -91,172 +92,178 @@ const EventDetailContent = async ( { userId, eventId } : { userId : string, even
   const checkInUrl = event.checkInToken ? `${ process.env.NEXT_PUBLIC_APP_URL ?? '' }/check-in/${ event.checkInToken }` : null
   
   return (
-    <div
-      className={ 'flex flex-col gap-6'}
+    <Container
+      bgColour={ 'bg-transparent' }
+      yPadding={ 'pb-24' }
     >
-      <div 
-        className={ 'text-xs flex items-center justify-between' }
-      >
-        <div 
-          className={ 'flex flex-wrap gap-2' }
-        >
-          <Badge>
-            Going { event.goingCount }
-          </Badge>
-          
-          <Badge 
-            variant={ 'outline' }
-          >
-            Maybe { event.maybeCount }
-          </Badge>
-        </div>
-        
-        <Button
-          variant={ 'outline' }
-          asChild
-          chevron
-        >
-          <Link
-            href={ '/dashboard' }
-          >
-            Back to dashboard
-          </Link>
-        </Button>
-      </div>
-
 
       <div
-        className={ 'flex flex-wrap justify-between items-start gap-4' }
+        className={ 'flex flex-col gap-6'}
       >
-        <div
-          className={ 'space-y-2' }
+        <div 
+          className={ 'text-xs flex items-center justify-between' }
         >
-          {/* event - title */}
-          <h1
-            className={ 'text-2xl font-semibold tracking-tight' }
+          <div 
+            className={ 'flex flex-wrap gap-2' }
           >
-            { event.title }
-          </h1>
+            <Badge>
+              Going { event.goingCount }
+            </Badge>
+            
+            <Badge 
+              variant={ 'outline' }
+            >
+              Maybe { event.maybeCount }
+            </Badge>
+          </div>
+          
+          <Button
+            variant={ 'outline' }
+            asChild
+            chevron
+          >
+            <Link
+              href={ '/dashboard' }
+            >
+              Back to dashboard
+            </Link>
+          </Button>
+        </div>
 
-          {/* event - date */}
-          <p>
+
+        <div
+          className={ 'flex flex-wrap justify-between items-start gap-4' }
+        >
+          <div
+            className={ 'space-y-2' }
+          >
+            {/* event - title */}
+            <h1
+              className={ 'text-2xl font-semibold tracking-tight' }
+            >
+              { event.title }
+            </h1>
+
+            {/* event - date */}
+            <p>
+              { 
+                event.eventDate ? 
+                new Date( event.eventDate ).toLocaleString() : 
+                'No date set' 
+              }
+
+              {/* event - location */}
+              { 
+                event.location ?
+                ' - ' + event.location :
+                null
+              }
+            </p>
+
+            {/* event - post run venue */}
             { 
-              event.eventDate ? 
-              new Date( event.eventDate ).toLocaleString() : 
-              'No date set' 
+              event.postRunVenue ? 
+              <p
+                className={ 'text-[var(--muted-foreground)] max-w-2xl text-sm' }
+              >
+                { event.postRunVenue }
+              </p> : 
+              '' 
             }
 
-            {/* event - location */}
+            {/* event - description */}
             { 
-              event.location ?
-              ' - ' + event.location :
+              event.description ?
+              <p
+                className={ 'text-[var(--muted-foreground)] max-w-2xl text-sm' }
+              >{ event.description }</p> :
               null
             }
-          </p>
-
-          {/* event - post run venue */}
-          { 
-            event.postRunVenue ? 
-            <p
-              className={ 'text-[var(--muted-foreground)] max-w-2xl text-sm' }
-            >
-              { event.postRunVenue }
-            </p> : 
-            '' 
-          }
-
-          {/* event - description */}
-          { 
-            event.description ?
-            <p
-              className={ 'text-[var(--muted-foreground)] max-w-2xl text-sm' }
-            >{ event.description }</p> :
-            null
-          }
+          </div>
         </div>
-      </div>
 
-      { await isAdmin() && (
-        <>
-          {/* event - check-in link */}
-          <Card>
-            <CardHeader
-              className={ 'text-primary text-lg font-semibold' }
-            >
-              Create Check-in link
-            </CardHeader>
-            <CardContent
-              className={ 'space-y-4' }
-            >
-              <p
-                className={ 'text-[var(--muted-foreground)] text-sm' }
+        { await isAdmin() && (
+          <>
+            {/* event - check-in link */}
+            <Card>
+              <CardHeader
+                className={ 'text-primary text-lg font-semibold' }
               >
-                Have members scan the generated QR code to show they&apos;ve attended the event
-              </p>
-
-              { checkInUrl ? 
-                (
-                  <div
-                    className={ 'bg-[var(--surface)] p-2 border border-[var(--border)] rounded-md text-sm' }
-                  >
-                    <EventQRCode 
-                      url={ checkInUrl }
-                    />
-                  </div>
-                ) : 
-                <>
-                  <p
-                    className={ 'text-[var(--muted-foreground)] text-sm' }>
-                    No invite link generated
-                  </p>
-                  <form 
-                    action={ createCheckInTokenAction.bind( null, event.id ) }
-                  >
-                    <Button
-                      type={ 'submit' }
-                    >
-                      Generate link
-                    </Button>
-                  </form>
-                </>
-              }
-            </CardContent>
-          </Card>
-
-          {/* event - attendees */}
-          <Card>
-            <CardHeader>
-              <CardTitle>
-                Attendees
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              { 
-                rsvps.length > 0 ? 
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Name</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>Updated</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    { rsvps }
-                  </TableBody>
-                </Table>
-                :
+                Create Check-in link
+              </CardHeader>
+              <CardContent
+                className={ 'space-y-4' }
+              >
                 <p
-                  className={ 'text-muted-foreground text-sm' }
+                  className={ 'text-[var(--muted-foreground)] text-sm' }
                 >
-                  No attendees yet
+                  Have members scan the generated QR code to show they&apos;ve attended the event
                 </p>
-              }
-            </CardContent>
-          </Card>
-        </>
-      ) }
-    </div>
+
+                { checkInUrl ? 
+                  (
+                    <div
+                      className={ 'bg-[var(--surface)] p-2 border border-[var(--border)] rounded-md text-sm' }
+                    >
+                      <EventQRCode 
+                        url={ checkInUrl }
+                      />
+                    </div>
+                  ) : 
+                  <>
+                    <p
+                      className={ 'text-[var(--muted-foreground)] text-sm' }>
+                      No invite link generated
+                    </p>
+                    <form 
+                      action={ createCheckInTokenAction.bind( null, event.id ) }
+                    >
+                      <Button
+                        type={ 'submit' }
+                      >
+                        Generate link
+                      </Button>
+                    </form>
+                  </>
+                }
+              </CardContent>
+            </Card>
+
+            {/* event - attendees */}
+            <Card>
+              <CardHeader>
+                <CardTitle>
+                  Attendees
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                { 
+                  rsvps.length > 0 ? 
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Name</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>Updated</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      { rsvps }
+                    </TableBody>
+                  </Table>
+                  :
+                  <p
+                    className={ 'text-muted-foreground text-sm' }
+                  >
+                    No attendees yet
+                  </p>
+                }
+              </CardContent>
+            </Card>
+          </>
+        ) }
+      </div>
+    </Container>
   )
 }
 

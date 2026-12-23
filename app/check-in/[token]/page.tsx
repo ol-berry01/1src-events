@@ -6,6 +6,7 @@ import { getSession } from '@/lib/auth/server'
 import { checkInAction } from '@/lib/actions/events'
 
 import { Button } from '@/components/ui/button'
+import Container from '@/components/Container'
 
 const CheckInPage = async ( { params } : { params : Promise<{ token : string }> }) => {
   const session = await getSession()
@@ -54,57 +55,62 @@ const CheckInPage = async ( { params } : { params : Promise<{ token : string }> 
   } )
 
   return (
-    <div
-      className={ 'flex flex-col gap-4' }
+    <Container
+     bgColour={ 'bg-transparent' }
+     yPadding={ 'pb-12 md:pb-24' }
     >
-      <h1 
-        className={ 'text-2xl font-semibold flex flex-col md:flex-row md:justify-between md:items-end' }
+      <div
+        className={ 'flex flex-col gap-4' }
       >
-        { event.title }
-        <span 
-          className={ 'text-primary text-base font-normal' }
+        <h1 
+          className={ 'text-2xl font-semibold flex flex-col md:flex-row md:justify-between md:items-end' }
         >
-          { event.eventDate ? new Date( event.eventDate ).toLocaleDateString() : '' }
-        </span>
-      </h1>
-
-      { 
-        attended ?
-        (
-          <>
-            <p>
-              Congratulations on another great effort!
-            </p>
-            <p>
-              You recorded your attendance at our <span className={ 'text-primary font-semibold' }>{ event.title }</span> run.
-            </p>
-            <p>
-              You&apos;ve now been to <span className={ 'text-primary font-semibold' }>XX</span> run{ false ? `'s` : '' } this year.
-            </p>
-            <Button
-              asChild
-              >
-              <Link
-                href={ '/dashboard' }
-              >
-                Event dashboard
-              </Link>
-            </Button>
-          </>
-        ) : 
-        (
-          <form
-            action={ checkInAction.bind( null, token ) }
+          { event.title }
+          <span 
+            className={ 'text-primary text-base font-normal' }
           >
-            <Button
-              type={ 'submit' }
+            { event.eventDate ? new Date( event.eventDate ).toLocaleDateString() : '' }
+          </span>
+        </h1>
+
+        { 
+          attended ?
+          (
+            <>
+              <p>
+                Congratulations on another great effort!
+              </p>
+              <p>
+                You recorded your attendance at our <span className={ 'text-primary font-semibold' }>{ event.title }</span> run.
+              </p>
+              <p>
+                You&apos;ve now been to <span className={ 'text-primary font-semibold' }>XX</span> run{ false ? `'s` : '' } this year.
+              </p>
+              <Button
+                asChild
+                >
+                <Link
+                  href={ '/dashboard' }
+                >
+                  Events dashboard
+                </Link>
+              </Button>
+            </>
+          ) : 
+          (
+            <form
+              action={ checkInAction.bind( null, token ) }
             >
-              Register attendance
-            </Button>
-          </form>
-        )
-      }
-    </div>
+              <Button
+                type={ 'submit' }
+              >
+                Register attendance
+              </Button>
+            </form>
+          )
+        }
+      </div>
+    </Container>
   )
 }
 
