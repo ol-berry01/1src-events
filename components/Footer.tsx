@@ -33,24 +33,27 @@ const Footer = () => {
         className={ 'my-8 flex gap-12' }
       >
         <Link
-          href={ '#' }
+          href={ 'https://www.instagram.com/onestride.run.club/' }
+          target={ '_blank' }
+          className={ 'text-foreground-muted transition duraction-300 hover:text-primary hover:scale-125' }
         >
           <FaInstagram
             size={ 24 }
-            className={ 'text-foreground-muted transition duraction-300 hover:text-primary hover:scale-104' }
           />
         </Link>
         <Link
-          href={ '#' }
-          className={ 'text-foreground-muted transition duraction-300 hover:text-primary hover:scale-104' }
+          href={ 'https://l.instagram.com/?u=https%3A%2F%2Fchat.whatsapp.com%2FLllFKY6zcBvK3ni0AKNDda%3Fs%3Dcl%26p%3Da%26mlu%3D4%26ilr%3D4%26utm_source%3Dig%26utm_medium%3Dsocial%26utm_content%3Dlink_in_bio%26fbclid%3DPAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaesJ5oJq_IlHvbWXLifiisqi2P9U_HA7hJaL225ji3CBdauP7qvxDBn5gW99Q_aem_dEuKAD2jKsvu-2fecbq5PA&e=AUB67ER13Ncgp78GKsKn6qtBJi3PoNPeJB-K-o3F9LrVDMbKD0sfXJ8Hv0xB0Ntpnk0S4Fn2oNwZPjqZvW3TxC-5hY075xtXjUZDCvxAKfWODy25F-TNwLyVwgg59DCztzbnwypkjU0W' }
+          target={ '_blank' }
+          className={ 'text-foreground-muted transition duraction-300 hover:text-primary hover:scale-125' }
         >
           <FaWhatsapp
             size={ 24 }
           />
         </Link>
         <Link
-          href={ '#' }
-          className={ 'text-foreground-muted transition duraction-300 hover:text-primary hover:scale-104' }
+          href={ 'https://www.strava.com/clubs/1235690' }
+          target={ '_blank' }
+          className={ 'text-foreground-muted transition duraction-300 hover:text-primary hover:scale-125' }
         >
           <FaStrava
             size={ 24 }
