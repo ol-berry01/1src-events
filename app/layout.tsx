@@ -40,7 +40,7 @@ export default function RootLayout( { children } : LayoutProps<'/'> ) {
           <Header />
 
           <main
-            className={ 'w-full max-w-6xl min-h-screen mx-auto px-4 py-8 relative top-24 flex flex-1 flex-col' }
+            className={ 'w-full max-w-6xl min-h-screen mx-auto px-4 pt-32 flex flex-1 flex-col' }
           >
             {children}
           </main>
