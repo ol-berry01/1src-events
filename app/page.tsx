@@ -35,7 +35,7 @@ const Home = async () => {
           See upcoming events, RSVP to them and track your attendance over the year.
         </p>
         <div 
-          className={ 'flex flex-wrap gap-3' }
+          className={ 'mb-8 flex flex-wrap gap-3' }
         >
 
         { 
@@ -64,7 +64,6 @@ const Home = async () => {
           <Button
             asChild
             variant={ 'ghost' }
-            className={ 'mb-8' }
           >
             <Link
               href={ '/dashboard' }
@@ -131,7 +130,7 @@ const Home = async () => {
 
       <Container
         bgColour={ 'bg-alt' }
-        yPadding={ 'py-24' }
+        yPadding={ 'py-12 md:py-24' }
       >
         <Questions />
       </Container>
